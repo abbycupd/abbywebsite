@@ -2,7 +2,9 @@
 // Add, remove, or reorder lines freely — the UI just loops through them.
 
 export const currentStatus: string[] = [
-  "launching Cupd.",
+  // Kept short so it fits on one line on phones — the registered-user
+  // count is shown on the Cupd card, About, and Experience instead.
+  "running Cupd.",
   "working at CME Group",
   "studying Computer Science at Queens",
 ];
@@ -10,7 +12,7 @@ export const currentStatus: string[] = [
 // The small "internet status" strip further down the page.
 // Keep these true and current — don't leave stale ones in.
 export const internetStatus = {
-  building: "Cupd. — a social app for your coffee life",
+  building: "Cupd. — a social coffee app, live on the App Store",
   learning: "how to ship things faster without cutting corners",
   obsessedWith: "good coffee and better onboarding flows",
 };

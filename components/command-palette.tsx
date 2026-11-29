@@ -13,8 +13,10 @@ import {
   Briefcase,
   NotebookPen,
   Search,
+  Smartphone,
 } from "lucide-react";
 import { contact } from "@/data/contact";
+import { cupd } from "@/data/cupd";
 
 type Item = {
   label: string;
@@ -56,6 +58,11 @@ export function CommandPalette() {
 
   const items: Item[] = [
     { label: "Cupd.", hint: "coffee, captured.", icon: <Coffee size={16} />, action: () => go("#cupd") },
+    {
+      label: "Open Cupd. on the App Store",
+      icon: <Smartphone size={16} />,
+      action: () => open_(cupd.appStoreUrl),
+    },
     {
       label: "StudyNI",
       hint: "know what to revise next.",

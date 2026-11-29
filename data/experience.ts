@@ -2,6 +2,8 @@
 // for the end date of something ongoing. Sort order is preserved as written
 // (newest first is conventional, but it's your call).
 
+import { cupd, cupdRegisteredUsers } from "@/data/cupd";
+
 export type ExperienceItem = {
   org: string;
   role: string;
@@ -29,11 +31,11 @@ export const experience: ExperienceItem[] = [
   },
   {
     org: "Cupd.",
-    role: "Founder",
+    role: "Founder & Developer",
     start: "2025",
     end: "Present",
-    description: "Designing and building a social coffee discovery app, end to end.",
-    href: "https://cupd.co.uk",
+    description: `Designed, built and launched a social coffee app on iOS, now with ${cupdRegisteredUsers}. I look after all of it, from the app and backend to App Store releases.`,
+    href: cupd.siteUrl,
   },
   {
     org: "StudyNI",

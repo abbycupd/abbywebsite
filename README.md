@@ -48,6 +48,7 @@ Everything editorial lives in `/data`:
 |---|---|
 | `data/profile.ts` | Name, headline, subhead, About paragraphs, SEO description |
 | `data/status.ts` | The rotating "currently" line, the "obsessed with" sticky note, counters |
+| `data/cupd.ts` | Cupd's current registered-user count (`registeredUsers` — update it here and it changes everywhere), the fixed launch milestone (leave as is), launch date, website and App Store links |
 | `data/projects.ts` | Cupd, StudyNI, Brennan Digital, and the "Off the menu" experiments list |
 | `data/experience.ts` | The experience timeline — dates, roles, descriptions |
 | `data/notes.ts` | **Historical only.** Notes now live in Supabase and are written from `/admin` — see "Notes CMS" below. This file is kept as a readable backup of the original content; editing it does nothing. |
@@ -58,8 +59,7 @@ Everything editorial lives in `/data`:
 
 The site runs without these (it shows a labelled placeholder), but replace them before launch:
 
-- [ ] **Cupd screenshots/logo** → `public/projects/cupd/` (referenced from `data/projects.ts`
-      `screenshots` / `logo` fields — add the files, then update the array)
+- [x] **Cupd screenshots** → `public/projects/cupd/` (logo still optional via the `logo` field)
 - [ ] **StudyNI screenshots/logo** → `public/projects/studyni/`
 - [ ] **Brennan Digital work samples** → `public/projects/brennan-digital/`
 - [ ] **Real email address** in `data/contact.ts` (`hello@abbybrennan.co.uk` is a placeholder)
@@ -69,7 +69,7 @@ The site runs without these (it shows a labelled placeholder), but replace them 
 - [ ] **Experience dates/descriptions** — several entries in `data/experience.ts` have
       `[placeholder]` values (CME Group dates, Cyclical Apparel role/dates) — fill these in
       yourself; I didn't invent details I wasn't given
-- [ ] **App Store link** for Cupd, once it's live — `data/projects.ts` → `links`
+- [x] **App Store link** for Cupd — set in `data/cupd.ts`
 - [ ] Real content for the "Off the menu" experiments grid — currently one placeholder entry
 - [ ] Swap `public/apple-icon.png` / `app/icon.svg` for real branded icons if you want something
       more considered than a generated monogram

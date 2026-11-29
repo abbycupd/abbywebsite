@@ -1,6 +1,9 @@
 // Edit project copy, links, and status here.
 // `screenshots` point at files you add under /public/projects/<slug>/.
 // Until you add real ones, the site shows a labelled placeholder instead.
+// Cupd's user count, launch date and links live in data/cupd.ts.
+
+import { cupd, cupdLaunchMilestone, cupdRegisteredUsers, cupdSinceMilestone } from "@/data/cupd";
 
 export type Project = {
   slug: string;
@@ -24,20 +27,33 @@ export const projects: Project[] = [
     name: "Cupd.",
     tagline: "coffee, captured.",
     description:
-      "A social app for your coffee life. Capture and rate coffees, see what friends are drinking, and discover coffee worth drinking nearby.",
-    status: "Launching 2026",
+      "A social coffee app. Photograph, log and rate your coffees, discover cafés, and see what your friends are drinking. Free on the App Store.",
+    status: `${cupd.platformStatus} · ${cupdRegisteredUsers}`,
     year: "2025–",
-    tech: ["React Native", "Expo", "TypeScript", "Supabase", "PostgreSQL", "Google Places API"],
+    tech: [
+      "React Native",
+      "Expo",
+      "Supabase",
+      "TypeScript",
+      "PostgreSQL",
+      "Edge Functions",
+      "Google Places API",
+      "Apple Maps",
+      "EAS",
+    ],
     links: [
-      { label: "cupd.co.uk", href: "https://cupd.co.uk" },
-      { label: "App Store", href: "" },
+      { label: "cupd.co.uk", href: cupd.siteUrl },
+      { label: "App Store", href: cupd.appStoreUrl },
     ],
     story: [
       "Cupd started as a way to stop forgetting which coffee I'd actually liked — the name of the roaster, the drink, the café, gone by the time I wanted to order it again.",
       "It grew from a personal log into something closer to Letterboxd for coffee: profiles and a social feed of what your friends are drinking, café discovery powered by location search, and a diary of what you've had, with photos attached to every post.",
-      "It's built as a real product from the ground up — React Native and Expo on the front end, Supabase handling auth, storage, and data, Google Places for café discovery — now in beta with real users, alongside café outreach and marketing ahead of a full App Store launch.",
+      `I designed, built and launched it on my own. It went live on the App Store on ${cupd.launched}, it's free, and it reached ${cupdLaunchMilestone}.${cupdSinceMilestone}`,
+      "Underneath, it's a React Native and Expo app written in TypeScript, sitting on Supabase and PostgreSQL. Row Level Security keeps people's data their own, Edge Functions handle the server-side work, and you can sign in with email, Google or Apple. Café discovery leans on the Google Places API and Apple Maps, and push notifications keep people in the loop.",
+      "A lot of the work since launch has been the less visible kind: keeping a live app healthy as more people use it. Optimising database queries and keeping an eye on infrastructure. Paginating the feed so it stays quick. Rate limiting, and keeping third-party API costs from quietly running away. Tightening database security and building out content moderation.",
+      "Releases go out through EAS Build, with over-the-air updates when a production bug needs fixing quickly, and automated and regression tests to catch things before anyone else does. Next up is Android — I'm preparing it for Google Play now.",
     ],
-        screenshots: [
+    screenshots: [
       "/projects/cupd/1.PNG",
       "/projects/cupd/2.PNG",
       "/projects/cupd/3.PNG",

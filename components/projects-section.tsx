@@ -41,12 +41,33 @@ function ScreenshotGallery({ project }: { project: Project }) {
   );
 }
 
+function ProjectLinks({ project, className = "" }: { project: Project; className?: string }) {
+  const links = project.links.filter((l) => l.href);
+  if (links.length === 0) return null;
+  return (
+    <div className={`flex flex-wrap gap-3 ${className}`}>
+      {links.map((l) => (
+        <a
+          key={l.label}
+          href={l.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="label inline-flex items-center gap-1.5 rounded-full border border-ink px-4 py-2 text-ink transition-colors hover:bg-ink hover:text-cream"
+        >
+          {l.label}
+          <ArrowUpRight size={13} />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
     <motion.button
       layoutId={`card-${project.slug}`}
       onClick={onOpen}
-      className="group flex flex-col items-start rounded-xl border border-mist bg-paper p-6 text-left transition-colors hover:border-ink/25 sm:p-7"
+      className="group flex flex-1 flex-col items-start rounded-xl border border-mist bg-paper p-6 text-left transition-colors hover:border-ink/25 sm:p-7"
     >
       <div className="flex w-full items-start justify-between gap-4">
         <motion.h3
@@ -139,24 +160,7 @@ function ExpandedProject({ project, onClose }: { project: Project; onClose: () =
             </div>
           </div>
 
-          {project.links.filter((l) => l.href).length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {project.links
-                .filter((l) => l.href)
-                .map((l) => (
-                  <a
-                    key={l.label}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="label inline-flex items-center gap-1.5 rounded-full border border-ink px-4 py-2 text-ink transition-colors hover:bg-ink hover:text-cream"
-                  >
-                    {l.label}
-                    <ArrowUpRight size={13} />
-                  </a>
-                ))}
-            </div>
-          )}
+          <ProjectLinks project={project} className="mt-8" />
         </motion.div>
       </div>
     </div>
@@ -194,8 +198,12 @@ export function ProjectsSection() {
 
       <div id="cupd" className="grid gap-5 sm:grid-cols-2">
         {featured.map((project) => (
-          <div key={project.slug} className={project.slug === "cupd" ? "sm:col-span-2" : ""}>
+          <div
+            key={project.slug}
+            className={`flex flex-col gap-3 ${project.slug === "cupd" ? "sm:col-span-2" : ""}`}
+          >
             <ProjectCard project={project} onOpen={() => setOpenSlug(project.slug)} />
+            <ProjectLinks project={project} />
           </div>
         ))}
       </div>
