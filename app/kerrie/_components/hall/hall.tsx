@@ -363,7 +363,7 @@ function Pictures() {
       const old = data.artwork.find((a) => (id === "dog" ? a.sheet === "dog" : a.id === id));
       if (part === "parts" && !old) return toast("Add the drawing first, then its colouring-in guide.");
       const src = await repo.keepPicture(url);
-      const rec: Artwork = { ...(old ?? { ...BLANK_META, id: id === "dog" ? "ralph" : id, src: "", parts: "", sheet: id === "dog" ? "dog" : "person", title: "" }), [part]: src, ...(part === "src" ? { parts: "" } : {}) } as Artwork;
+      const rec: Artwork = { ...(old ?? { ...BLANK_META, id: id, src: "", parts: "", sheet: id === "dog" ? "dog" : "person", title: "" }), [part]: src, ...(part === "src" ? { parts: "" } : {}) } as Artwork;
       if (await save("artwork", rec)) toast(part === "src" ? "Hung up. Have a look outside." : "Now the clothes can be dyed.");
     } catch (err) {
       toast(err instanceof Error ? err.message : "That picture didn't work.");
