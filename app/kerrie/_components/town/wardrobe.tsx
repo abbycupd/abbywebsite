@@ -149,8 +149,8 @@ export function Wardrobe({ open, start, onClose }: { open: boolean; start: Perso
             <>
               {(
                 [
-                  ["top", who === "abby" ? "jacket" : "coat"],
-                  ["knit", who === "abby" ? "scarf" : "cardigan"],
+                  ["top", who === "kerrie" ? "jacket" : "coat"],
+                  ["knit", who === "kerrie" ? "scarf" : "cardigan"],
                   ["legs", "trousers"],
                   ["shoes", "shoes"],
                 ] as const
