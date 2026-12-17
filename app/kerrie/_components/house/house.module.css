@@ -1,0 +1,591 @@
+.flat > * {
+  transform: none !important;
+}
+
+.notes p {
+  margin: 0 0 14px;
+}
+
+.notes p:last-child {
+  margin: 18px 0 0;
+}
+
+.round {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.pick button {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 2.5px solid rgba(59, 43, 34, 0.35);
+  background: #efe0c4;
+  color: var(--k-ink);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pick button[aria-pressed="true"] {
+  border-color: var(--k-ink);
+  background: #f3db8c;
+}
+
+.pick svg {
+  width: 100%;
+  height: 92px;
+}
+
+/* ───────────── the kitchen ───────────── */
+
+.kitchen {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 30px 48px;
+  align-items: start;
+  margin: 0 0 54px;
+}
+
+.fridgeSide {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.fridge {
+  position: relative;
+  width: 100%;
+  min-height: 640px;
+  border: 3px solid var(--k-ink);
+  border-radius: 22px 22px 8px 8px;
+  background: #cfe0e2;
+  perspective: 1500px;
+}
+
+.inside {
+  display: grid;
+  gap: 0;
+  min-height: 634px;
+  padding: 18px 18px 60px;
+  border-radius: 18px;
+  background: #eaf2f2;
+  box-shadow: inset 0 0 0 10px #cfe0e2, inset 0 0 40px rgba(51, 70, 91, 0.35);
+}
+
+.fridgeShelf {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 96px;
+  margin: 0 8px;
+  border-bottom: 7px solid #a9c1c8;
+  box-shadow: 0 2px 0 #6f8ea6;
+  padding-top: 8px;
+}
+
+.fridgeShelf h3,
+.menus h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 4px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.fridgeShelf > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+.pot {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 10px 6px;
+  border: 2.2px solid var(--k-ink);
+  border-bottom-width: 3px;
+  border-radius: 4px 4px 9px 9px;
+  color: var(--k-ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: inset 0 5px 0 rgba(59, 43, 34, 0.28);
+}
+
+.pot[data-pot="1"] {
+  border-radius: 12px 12px 5px 5px;
+  min-height: 52px;
+}
+
+.pot[data-pot="2"] {
+  border-radius: 3px;
+}
+
+.pot small {
+  display: block;
+  font-size: 12.5px;
+}
+
+.bareShelf {
+  font-size: 14.5px;
+  color: var(--k-ink-soft);
+  padding-bottom: 10px;
+}
+
+.door {
+  position: absolute;
+  inset: -3px;
+  border: 3px solid var(--k-ink);
+  border-radius: 22px 22px 8px 8px;
+  background: var(--k-grain-soft), #dfe6d2;
+  transform-origin: 0 50%;
+  transition: transform 0.75s cubic-bezier(0.4, 0.1, 0.2, 1);
+  backface-visibility: visible;
+}
+
+.fridgeOpen .door {
+  transform: rotateY(-108deg);
+}
+
+.badge {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  translate: -50%;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 22px;
+  color: rgba(59, 43, 34, 0.55);
+}
+
+.handle {
+  position: absolute;
+  z-index: 3;
+  right: 14px;
+  top: 230px;
+  width: 30px;
+  height: 150px;
+  padding: 0;
+  border: 3px solid var(--k-ink);
+  border-radius: 12px;
+  background: #b9b3aa;
+  cursor: pointer;
+  transition: top 0.4s, height 0.4s;
+}
+
+.handle span {
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 3px 10px;
+  background: var(--k-ink);
+  color: #fbf6ec;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 20px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.fridgeOpen .handle {
+  top: auto;
+  bottom: 14px;
+  right: 50%;
+  translate: 50%;
+  width: auto;
+  height: auto;
+}
+
+.fridgeOpen .handle span {
+  position: static;
+  display: block;
+}
+
+.magnet {
+  position: absolute;
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--k-ink);
+  cursor: grab;
+  touch-action: none;
+}
+
+.magnet:active {
+  cursor: grabbing;
+  scale: 1.06;
+}
+
+.magnet[data-shape="note"] {
+  width: 112px;
+  min-height: 84px;
+  padding: 18px 10px 8px;
+  box-shadow: 0 8px 12px -8px rgba(59, 43, 34, 0.8);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 21px;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.magnet[data-shape="note"]::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  translate: -50%;
+  border: 2px solid var(--k-ink);
+  border-radius: 50%;
+  background: #c4553f;
+}
+
+.letters {
+  display: flex;
+  max-width: 260px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.letters i {
+  min-width: 10px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 34px;
+  line-height: 1;
+  -webkit-text-stroke: 1.2px var(--k-ink);
+}
+
+.counter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 30px;
+  align-items: start;
+}
+
+.pad {
+  grid-column: 1 / -1;
+  max-width: 440px;
+  padding: 30px 22px 16px;
+  background:
+    radial-gradient(circle at 12px 13px, var(--k-ink) 3.5px, transparent 4px) 0 0 / 24px 26px repeat-x,
+    repeating-linear-gradient(transparent 0 37px, rgba(111, 142, 166, 0.4) 37px 39px) 0 30px,
+    #fffaf0;
+  box-shadow: var(--k-shadow);
+}
+
+.pad h2 {
+  margin: 0 0 6px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.pad ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pad li {
+  display: flex;
+  justify-content: space-between;
+  min-height: 39px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 24px;
+}
+
+.pad label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.pad input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #5d7859;
+}
+
+.pad input:checked + span {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.pad form {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.pad form input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 4px;
+  border: 0;
+  border-bottom: 2.5px solid var(--k-ink);
+  background: none;
+  color: var(--k-ink);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 24px;
+}
+
+.menus > button {
+  display: grid;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  border: 2.5px solid var(--k-ink);
+  border-left: 10px solid #c4553f;
+  background: var(--k-cream);
+  color: var(--k-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menus > button:hover {
+  background: #f3db8c;
+}
+
+.menus strong {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 19px;
+}
+
+.divider {
+  margin: 20px 0 12px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards button {
+  display: grid;
+  width: 100%;
+  min-height: 136px;
+  align-content: start;
+  justify-items: start;
+  gap: 4px;
+  padding: 10px 16px 12px;
+  border: 0;
+  background:
+    linear-gradient(#c98f86, #c98f86) 0 42px / 100% 2px no-repeat,
+    repeating-linear-gradient(transparent 0 25px, rgba(111, 142, 166, 0.35) 25px 26.5px) 0 44px,
+    #fffaf0;
+  box-shadow: var(--k-shadow);
+  color: var(--k-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.cards button:hover {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.cards strong {
+  min-height: 34px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.recipe ul {
+  columns: 2 180px;
+  padding-left: 20px;
+}
+
+.recipe p {
+  white-space: pre-wrap;
+}
+
+.next {
+  padding: 10px 14px;
+  background: #f3db8c;
+}
+
+/* ───────────── the calendar ───────────── */
+
+.calHead {
+  margin-bottom: 14px;
+}
+
+.cal {
+  padding: 16px clamp(8px, 2vw, 20px) 20px;
+  border: 2.5px solid var(--k-ink);
+  border-top: 14px solid #c4553f;
+  background: #fffaf0;
+}
+
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.month strong {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: 26px;
+}
+
+.month button {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.week,
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.week span {
+  padding: 2px 6px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 20px;
+}
+
+.days {
+  border-top: 2px solid var(--k-ink);
+  border-left: 2px solid var(--k-ink);
+}
+
+.day,
+.noDay {
+  min-height: 88px;
+  padding: 2px;
+  border-right: 2px solid var(--k-ink);
+  border-bottom: 2px solid var(--k-ink);
+}
+
+.noDay {
+  background: repeating-linear-gradient(45deg, transparent 0 7px, rgba(59, 43, 34, 0.09) 7px 9px);
+}
+
+.today {
+  background: #f9eab8;
+}
+
+.dayNo {
+  display: block;
+  width: 100%;
+  min-height: 30px;
+  padding: 0 5px;
+  border: 0;
+  background: none;
+  color: var(--k-ink);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dayNo:hover {
+  background: rgba(216, 167, 72, 0.35);
+}
+
+.mark {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 2px 5px;
+  overflow: hidden;
+  border: 0;
+  background: #cadbb0;
+  color: var(--k-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button.mark {
+  cursor: pointer;
+}
+
+.mark[data-whose="abby"] {
+  background: #f1bcaa;
+}
+
+.mark[data-whose="kerrie"] {
+  background: #bed4de;
+}
+
+.mark[data-kind="date"] {
+  background: none;
+  border-bottom: 3px solid #c4553f;
+}
+
+.mark[data-kind="trip"] {
+  background: #f3db8c;
+}
+
+@media (max-width: 860px) {
+  .kitchen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fridge {
+    max-width: 420px;
+    min-height: 560px;
+  }
+
+  .inside {
+    min-height: 554px;
+  }
+
+  .day,
+  .noDay {
+    min-height: 62px;
+  }
+
+  .mark {
+    padding: 1px 2px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door,
+  .handle,
+  .cards button {
+    transition: none;
+  }
+}

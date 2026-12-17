@@ -2,7 +2,9 @@ import type { Config } from "tailwindcss";
 
 const config: Config = {
   darkMode: "media",
-  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./data/**/*.{ts,tsx}"],
+  // The private /kerrie section uses its own CSS Modules, so it's excluded here
+  // to keep the portfolio's generated CSS exactly as it was.
+  content: ["./app/**/*.{ts,tsx}", "!./app/kerrie/**", "./components/**/*.{ts,tsx}", "./data/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {

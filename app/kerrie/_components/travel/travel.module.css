@@ -1,0 +1,174 @@
+.spin {
+  animation: spin 1.1s cubic-bezier(0.2, 0.6, 0.3, 1);
+}
+
+@keyframes spin {
+  from {
+    transform: translateX(-320px);
+  }
+}
+
+.plane {
+  animation: fly 26s linear infinite;
+}
+
+@keyframes fly {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(90px);
+  }
+}
+
+.tip {
+  margin: 0 0 24px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 30px;
+}
+
+.tickets {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tickets li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px;
+  max-width: 760px;
+  background: #f1d9a8;
+  border: 2.5px solid var(--k-ink);
+}
+
+.tickets li > div {
+  padding: 16px 20px 10px;
+}
+
+.tickets h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.tickets small {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.tickets p {
+  margin: 4px 0;
+}
+
+.ideas {
+  white-space: pre-wrap;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+
+.stub {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #c4553f;
+  color: #fffaf0;
+  border-left: 3px dashed var(--k-ink);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.stub b {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 46px;
+}
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.posters button {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  align-content: start;
+  padding: 8px 8px 14px;
+  border: 2.5px solid var(--k-ink);
+  background: var(--k-cream);
+  color: var(--k-ink);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.posters li:nth-child(odd) button {
+  transform: rotate(-0.8deg);
+}
+
+.posters li:nth-child(3n) button {
+  transform: rotate(0.9deg);
+}
+
+.posters button:hover {
+  transform: translateY(-4px);
+}
+
+.posters svg:first-child {
+  width: 100%;
+}
+
+.posters strong {
+  margin-top: 8px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 21px;
+  line-height: 1.1;
+}
+
+.posters span {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 20px;
+}
+
+.posters small {
+  font-size: 14.5px;
+}
+
+.posters svg:last-child:not(:first-child) {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+@media (max-width: 560px) {
+  .tickets li {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .plane {
+    animation: none;
+  }
+}

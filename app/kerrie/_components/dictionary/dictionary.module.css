@@ -1,0 +1,211 @@
+/* The town dictionary: a page from an old reference book. */
+
+.page {
+  background: var(--k-grain-soft), #e6dcc8;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 260px;
+  max-width: 360px;
+}
+
+.search svg {
+  position: absolute;
+  left: 12px;
+  pointer-events: none;
+}
+
+.search input {
+  width: 100%;
+  padding-left: 38px;
+}
+
+.book {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 26px clamp(20px, 5vw, 56px) 48px;
+  background: #fbf7ec;
+  background-image: var(--k-grain-soft);
+  box-shadow: -10px 0 0 -4px #efe6d3, -18px 0 0 -8px #e3d8c1, var(--k-shadow);
+  font-family: var(--k-font-display), Georgia, serif;
+  color: #2a211b;
+}
+
+.running {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1.5px solid #2a211b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.runTitle {
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.runTitle i {
+  display: block;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
+.wotd {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 0 auto 26px;
+  padding: 14px 18px;
+  max-width: 460px;
+  border: 1.5px solid #2a211b;
+  outline: 1.5px solid #2a211b;
+  outline-offset: 3px;
+  text-align: center;
+}
+
+.wotdLabel {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.wotdWord {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 34px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--k-brick);
+  cursor: pointer;
+}
+
+.wotdDef {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.columns {
+  columns: 2 320px;
+  column-gap: 44px;
+  column-rule: 1px solid rgba(42, 33, 27, 0.3);
+}
+
+.entryWrap {
+  break-inside: avoid;
+}
+
+.letter {
+  margin: 4px 0 8px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--k-brick);
+  break-after: avoid;
+  scroll-margin-top: 90px;
+}
+
+.entry {
+  display: block;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  text-indent: -1em;
+  padding-left: calc(1em + 4px);
+  cursor: pointer;
+}
+
+.entry:hover,
+.entry:focus-visible {
+  background: rgba(216, 167, 72, 0.16);
+}
+
+.head {
+  font-size: 19px;
+}
+
+.pron {
+  font-family: var(--k-font-body), sans-serif;
+  font-size: 14px;
+  color: #5b4a3d;
+}
+
+.pos {
+  font-size: 15px;
+}
+
+.def {
+  display: inline;
+}
+
+.ex {
+  font-style: italic;
+  color: #4b3e33;
+}
+
+.origin {
+  font-size: 14px;
+  color: #6e5848;
+}
+
+.thumbs {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 10;
+  display: grid;
+  transform: translateY(-50%);
+  background: #2a211b;
+  border-radius: 6px 0 0 6px;
+  padding: 6px 0;
+}
+
+.thumbs a,
+.thumbs span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 22px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.thumbs a {
+  color: #f3db8c;
+}
+
+.thumbs a:hover,
+.thumbs a:focus-visible {
+  background: var(--k-brick);
+  color: #fff;
+}
+
+.thumbs span {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 760px), (max-height: 640px) {
+  .thumbs {
+    display: none;
+  }
+}

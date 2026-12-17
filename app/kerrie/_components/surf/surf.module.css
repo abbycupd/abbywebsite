@@ -1,0 +1,89 @@
+.wave {
+  animation: swell 6s ease-in-out infinite alternate;
+}
+
+@keyframes swell {
+  from {
+    transform: translate(0, 6px);
+  }
+  to {
+    transform: translate(100px, -8px);
+  }
+}
+
+/* the waves already move; don't tilt the whole sea */
+.sea > * {
+  transform: none !important;
+}
+
+.foam {
+  animation: foam 5s ease-in-out infinite alternate;
+}
+
+@keyframes foam {
+  from {
+    transform: translateY(-5px);
+  }
+  to {
+    transform: translateY(7px);
+  }
+}
+
+.boat {
+  animation: bob 4s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes bob {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(4deg) translateY(-3px);
+  }
+}
+
+.splash {
+  stroke-dasharray: 60;
+  animation: splash 0.7s ease-out forwards;
+}
+
+@keyframes splash {
+  from {
+    stroke-dashoffset: 60;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: -60;
+    opacity: 0;
+  }
+}
+
+.sum {
+  margin: 0 0 30px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.acts {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave,
+  .foam,
+  .boat,
+  .splash {
+    animation: none;
+  }
+
+  .splash {
+    display: none;
+  }
+}

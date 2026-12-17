@@ -1,0 +1,332 @@
+/* Realville Cinema: the marquee, posters on the wall, a drawer of stubs. */
+
+.page {
+  background: var(--k-grain-soft), #efe0c8;
+}
+
+.marquee {
+  padding: 0 clamp(12px, 4vw, 40px);
+  background: #8a3b2b;
+  border-bottom: 3px solid var(--k-ink);
+}
+
+.bulbs {
+  height: 22px;
+  background: radial-gradient(circle at 11px 11px, #f3db8c 4.5px, var(--k-ink) 4.5px 6px, transparent 6.5px) 0 0 / 26px 22px repeat-x;
+  animation: chase 1s steps(2) infinite;
+}
+
+@keyframes chase {
+  to {
+    background-position: 26px 0;
+  }
+}
+
+.board {
+  display: grid;
+  justify-items: center;
+  padding: 10px 16px 14px;
+  background: repeating-linear-gradient(transparent 0 31px, rgba(59, 43, 34, 0.14) 31px 32px), #fbf6ec;
+  border: 3px solid var(--k-ink);
+  text-align: center;
+}
+
+.board small,
+.board span {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--k-brick-deep);
+}
+
+.board strong {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: clamp(28px, 6vw, 56px);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.toolbar {
+  position: static;
+}
+
+.h2 {
+  margin: 0 0 14px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 31px;
+  line-height: 1.1;
+}
+
+.page section + section {
+  margin-top: 50px;
+}
+
+.none {
+  margin: 0;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  color: var(--k-ink-soft);
+}
+
+.poster {
+  display: block;
+  flex: none;
+}
+
+/* tickets */
+.tickets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.ticket {
+  display: flex;
+  gap: 18px;
+  padding: 16px 22px;
+  background:
+    radial-gradient(circle at 0 50%, #efe0c8 9px, transparent 10px) 0 0 / 14px 26px repeat-y,
+    radial-gradient(circle at 100% 50%, #efe0c8 9px, transparent 10px) 100% 0 / 14px 26px repeat-y,
+    #f3d8a0;
+  box-shadow: 0 10px 18px -14px rgba(30, 20, 10, 0.7);
+}
+
+.ticketMain {
+  min-width: 0;
+  align-self: center;
+}
+
+.ticketMain p {
+  margin: 2px 0 8px;
+  color: var(--k-ink-soft);
+}
+
+.titleBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: clamp(21px, 4vw, 29px);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.titleBtn:hover {
+  color: var(--k-brick-deep);
+}
+
+.stepper,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.stepper span {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+}
+
+.stepper b {
+  font-size: 30px;
+}
+
+.quiet,
+.links a {
+  min-height: 40px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--k-brick-deep);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* the wall */
+.wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+}
+
+.wall li {
+  display: grid;
+  justify-items: center;
+  transform: rotate(var(--tilt));
+}
+
+.posterBtn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.posterBtn:hover {
+  transform: translateY(-5px) rotate(1deg);
+}
+
+.posterStar {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  color: var(--k-ink);
+}
+
+/* stubs */
+.stubs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+}
+
+.stub {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #fbf6ec;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, 98.5% 8%, 100% 16%, 98.5% 24%, 100% 32%, 98.5% 40%, 100% 48%, 98.5% 56%, 100% 64%, 98.5% 72%, 100% 80%, 98.5% 88%, 100% 100%, 0 100%);
+}
+
+.stub:hover {
+  background: #fffdf7;
+}
+
+.stubSide {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  flex: none;
+  border-right: 2.5px dashed rgba(59, 43, 34, 0.45);
+  background: #d9a0a0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 19px;
+}
+
+.stubMain {
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 22px 12px 14px;
+}
+
+.stubMain b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.stubMain small,
+.stubMain em {
+  font-size: 14px;
+  color: var(--k-ink-soft);
+}
+
+/* the picker */
+.picker {
+  display: grid;
+  gap: 12px;
+}
+
+.reel {
+  display: grid;
+  place-items: center;
+  padding: 16px 38px;
+  background:
+    linear-gradient(#2b2a2c, #2b2a2c) 22px 0 / calc(100% - 44px) 100% no-repeat,
+    repeating-linear-gradient(#2b2a2c 0 8px, #f6ecd8 8px 18px, #2b2a2c 18px 26px);
+}
+
+.rolling svg {
+  animation: flick 0.1s steps(2) infinite;
+}
+
+@keyframes flick {
+  50% {
+    transform: translateY(5px);
+    opacity: 0.8;
+  }
+}
+
+.picked {
+  margin: 0;
+  text-align: center;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+@media (max-width: 560px) {
+  .wall {
+    gap: 16px 14px;
+    justify-content: space-between;
+  }
+  .ticket {
+    padding: 14px 18px;
+    gap: 14px;
+  }
+  .ticket .poster {
+    width: 78px;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulbs,
+  .rolling svg {
+    animation: none;
+  }
+}
+
+.board .boardRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+}
+
+.boardRow a,
+.boardRow button {
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

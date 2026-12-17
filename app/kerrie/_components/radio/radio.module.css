@@ -1,0 +1,352 @@
+/* Realville Radio: two decks on a desk, a tape, and the station log. */
+
+.page {
+  background: var(--k-grain-soft), #e7e0d2;
+}
+
+.today {
+  margin: 0 0 16px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1;
+}
+
+.today small {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--k-font-hand), cursive;
+  font-style: normal;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--k-ink-soft);
+}
+
+.h2 {
+  margin: 0 0 6px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 29px;
+  line-height: 1.1;
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(16px, 3vw, 34px);
+  padding: 22px clamp(14px, 3vw, 30px) 26px;
+  background: var(--k-wood-grain);
+  border: 3px solid var(--k-ink);
+  box-shadow: 0 9px 0 var(--k-wood-dark), 0 11px 0 var(--k-ink), 0 30px 40px -26px rgba(30, 20, 10, 0.8);
+}
+
+.deck {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.plinth {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 18px 46px 18px 12px;
+  background: #d9cbb0;
+  border: 3px solid var(--k-ink);
+}
+
+.record {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+}
+
+.spinning {
+  animation: spin 3.4s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.arm {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  width: 62px;
+  transform-origin: 70% 12%;
+  transform: rotate(-12deg);
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.3, 1);
+}
+
+.armOn {
+  transform: rotate(16deg);
+}
+
+.plate {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  padding: 0 8px;
+  background: var(--k-ink);
+  color: var(--k-cream);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.sleeve {
+  margin: 0;
+  padding: 14px 16px 16px;
+  background: var(--k-grain-soft), #fbf6ec;
+  color: var(--k-ink);
+  border: 2px solid var(--k-ink);
+  min-width: 0;
+}
+
+.deck:nth-child(odd) .sleeve {
+  transform: rotate(-0.7deg);
+}
+
+.deck:nth-child(even) .sleeve {
+  transform: rotate(0.6deg);
+}
+
+.sleeve h3 {
+  margin: 0;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 25px;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.artist {
+  margin: 2px 0 6px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.said {
+  margin: 0 0 10px;
+  color: var(--k-ink-soft);
+}
+
+.waiting {
+  margin: 0 0 10px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  line-height: 1.15;
+}
+
+p.waiting {
+  margin: 0;
+}
+
+.waiting + button {
+  margin-top: 10px;
+}
+
+.sleeveRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.change {
+  min-height: 40px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--k-brick-deep);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.player {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border: 2px solid var(--k-ink);
+  background: #262427;
+}
+
+.tapeRow {
+  display: grid;
+  grid-template-columns: minmax(170px, 250px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 30px;
+  margin: 58px 0 50px;
+}
+
+.tapeRow p {
+  margin: 0 0 12px;
+  max-width: 48ch;
+}
+
+.tape {
+  width: 100%;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 10px 8px rgba(59, 43, 34, 0.3));
+}
+
+.playerWide {
+  grid-column: 1 / -1;
+}
+
+.logHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-bottom: 8px;
+}
+
+.month h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin: 24px 0 0;
+  padding-bottom: 6px;
+  border-bottom: 2.5px solid var(--k-ink);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.best {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--k-brick-deep);
+}
+
+.month ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.month li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 9px 4px;
+  border-bottom: 1.5px dashed rgba(59, 43, 34, 0.32);
+}
+
+.crowned {
+  background: rgba(216, 167, 72, 0.2);
+}
+
+.what {
+  min-width: 0;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.what b {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+}
+
+.what span {
+  margin-left: 4px;
+}
+
+.what small {
+  display: block;
+  font-size: 14px;
+  color: var(--k-ink-soft);
+}
+
+.when {
+  font-size: 14px;
+  color: var(--k-ink-soft);
+  white-space: nowrap;
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+}
+
+.tools a,
+.tools button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.tools button[aria-pressed="false"] {
+  opacity: 0.55;
+}
+
+.tools button:hover {
+  opacity: 1;
+}
+
+@media (max-width: 680px) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plinth {
+    padding-block: 12px;
+  }
+  .plinth .record {
+    width: 150px;
+  }
+  .arm {
+    right: calc(50% - 118px);
+    width: 48px;
+  }
+  .tapeRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tape {
+    max-width: 230px;
+  }
+  .month li {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .when {
+    grid-column: 2;
+  }
+  .tools {
+    grid-column: 2;
+    margin-left: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinning {
+    animation: none;
+  }
+  .arm {
+    transition: none;
+  }
+}
+
+.featured {
+  font-size: 21px;
+}

@@ -1,0 +1,1872 @@
+/* Realville: the street. Motion is transform/opacity only and switches off
+   under prefers-reduced-motion. */
+
+.town {
+  --sky: #f2e3cb;
+  --hill: #d9c7a6;
+  --hill-line: #b0977b;
+  --skyline: #d3c3ab;
+  --mountain: #c9c4ae;
+  --fields: #b8bf8c;
+  --lough: #a9c2c4;
+  --crane: #e2c27a;
+  --glass: #cddbdc;
+  --road: #6f6b6e;
+  --title: var(--k-ink);
+
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--sky);
+  transition: background 1.4s ease;
+}
+
+.town[data-dusk="true"][data-dusk] {
+  --sky: #48526f;
+  --hill: #5f6480;
+  --hill-line: #444962;
+  --skyline: #59607c;
+  --mountain: #565a72;
+  --fields: #5d6a62;
+  --lough: #5a6c85;
+  --crane: #8b7b55;
+  --title: #fbf6ec;
+
+  /* the sky above the scene, to match the scene's own evening tint */
+  background: #2e3651;
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  cursor: grab;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.grabbing {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+.grabbing * {
+  cursor: grabbing !important;
+}
+
+.scene {
+  display: block;
+  flex: none;
+  /* Tall screens get a shorter street with more sky above it, so a phone
+     shows more than one house at a time. */
+  height: min(100%, 170vw * var(--tall, 1));
+  width: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sky {
+  fill: var(--sky);
+  transition: fill 1.4s ease;
+}
+
+.glass {
+  fill: var(--glass);
+}
+
+.glassWarm {
+  fill: #e9dcb6;
+}
+
+.glassPanel {
+  fill: rgba(205, 219, 220, 0.45);
+}
+
+.busGlass {
+  fill: #cddbdc;
+}
+
+.lampGlass {
+  fill: #f1ead6;
+}
+
+.cloudFill {
+  fill: #fbf6ec;
+  transition: fill 1.4s;
+}
+
+.town[data-dusk="true"] .cloudFill {
+  fill: #b9bccb;
+}
+
+.road {
+  fill: var(--road);
+}
+
+/* background */
+
+.far * {
+  transition: fill 1.4s ease, stroke 1.4s ease;
+}
+
+.hill {
+  fill: var(--hill);
+  stroke: var(--hill-line);
+}
+
+.skyline {
+  fill: var(--skyline);
+  stroke: var(--hill-line);
+}
+
+.hillLine {
+  stroke: var(--hill-line);
+}
+
+.crane {
+  fill: var(--crane);
+  stroke: var(--hill-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.mountain {
+  fill: var(--mountain);
+  stroke: var(--hill-line);
+}
+
+.fields {
+  fill: var(--fields);
+}
+
+.lough,
+.sea {
+  fill: var(--lough);
+}
+
+.sea {
+  fill: #9fbfc4;
+}
+
+/* ───────────── chrome ───────────── */
+
+.wordmark {
+  position: absolute;
+  z-index: 5;
+  top: max(16px, env(safe-area-inset-top));
+  left: clamp(14px, 3vw, 36px);
+  pointer-events: none;
+  color: var(--title);
+  transition: color 1.4s;
+}
+
+.wordmarkName {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: clamp(26px, 3.2vw, 40px);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 14px var(--sky), 0 0 4px var(--sky);
+}
+
+.topRight {
+  position: absolute;
+  z-index: 10;
+  top: max(12px, env(safe-area-inset-top));
+  right: clamp(12px, 2.5vw, 32px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.protoPill {
+  background: rgba(251, 246, 236, 0.82);
+  color: var(--k-ink-soft);
+}
+
+@media (max-width: 700px) {
+  .topRight .protoPill {
+    display: none;
+  }
+}
+
+.sunBtn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.sunBtn:focus-visible {
+  outline: 3px solid var(--k-mustard, #d8a748);
+  outline-offset: 2px;
+}
+
+.sunIcon,
+.moonIcon {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.moonIcon {
+  opacity: 0;
+  transform: rotate(-40deg) scale(0.6);
+}
+
+.town[data-dusk="true"] .sunIcon {
+  opacity: 0;
+  transform: rotate(40deg) scale(0.6);
+}
+
+.town[data-dusk="true"] .moonIcon {
+  opacity: 1;
+  transform: none;
+}
+
+.sunBtn:hover .sunIcon {
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ───────────── clickable things ───────────── */
+
+.hit {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hit:focus-visible > rect:first-child {
+  fill: rgba(243, 210, 122, 0.18);
+  stroke: #d8a748;
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+}
+
+.tag {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+  pointer-events: none;
+}
+
+.tagPaper {
+  fill: #fbf6ec;
+}
+
+.hit:hover .tag,
+.hit:focus-visible .tag {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  /* a finger has no hover: the slip of paper at the bottom says what it is */
+  .hit:hover .tag {
+    opacity: 0;
+  }
+}
+
+.plaqueMark {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.hit:hover .plaqueMark,
+.hit:focus-visible .plaqueMark {
+  transform: scale(1.25) rotate(-8deg);
+}
+
+.letter {
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+/* the near side is scenery: let clicks fall through to the buildings */
+.town svg > g[aria-hidden="true"] {
+  pointer-events: none;
+}
+
+/* ───────────── seasons ───────────── */
+
+.town[data-season="winter"] {
+  --sky: #e9e4da;
+  --hill: #d3cdbd;
+  --fields: #b9bda4;
+}
+
+.town[data-season="spring"] {
+  --sky: #eee6cf;
+  --fields: #bccb92;
+}
+
+.town[data-season="summer"] {
+  --sky: #e6e8da;
+  --fields: #bcc584;
+}
+
+/* ───────────── evening ───────────── */
+
+.stars,
+.lights,
+.duskTint {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.duskTint {
+  fill: #27315a;
+  mix-blend-mode: multiply;
+}
+
+/* window light: screen-blended so you can still see inside */
+.lights g[mask] {
+  fill: #e8ad48;
+  mix-blend-mode: screen;
+}
+
+.town[data-dusk="true"] .stars,
+.town[data-dusk="true"] .lights {
+  opacity: 1;
+}
+
+.town[data-dusk="true"] .duskTint {
+  opacity: 0.42;
+}
+
+.movers > * {
+  transition: filter 1.4s ease;
+}
+
+.town[data-dusk="true"] .movers > * {
+  filter: brightness(0.62) saturate(0.85);
+}
+
+.lampLight {
+  animation: flicker 4s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  46% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 0.97;
+  }
+}
+
+/* ───────────── ambient motion ───────────── */
+
+.cloud {
+  animation: drift linear infinite;
+}
+
+.loiter {
+  animation: loiter 18s ease-in-out infinite alternate;
+}
+
+@keyframes loiter {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+
+.bird {
+  animation: flap 3.2s ease-in-out infinite;
+}
+
+@keyframes flap {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-500px);
+  }
+  to {
+    transform: translateX(900px);
+  }
+}
+
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.3deg);
+  }
+  to {
+    transform: rotate(1.3deg);
+  }
+}
+
+.swing,
+.plankSwing {
+  animation: swing 5s ease-in-out infinite alternate;
+}
+
+.plankSwing {
+  animation-duration: 7s;
+}
+
+@keyframes swing {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+.flag {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  animation: flag 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes flag {
+  from {
+    transform: skewY(-3deg);
+  }
+  to {
+    transform: skewY(3deg);
+  }
+}
+
+.smoke {
+  stroke-dasharray: 10 14;
+  animation: smoke 3s linear infinite;
+}
+
+@keyframes smoke {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.waves {
+  animation: waves 4s ease-in-out infinite alternate;
+}
+
+@keyframes waves {
+  to {
+    transform: translateX(14px);
+  }
+}
+
+.bob {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bob 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  from {
+    transform: rotate(-3deg) translateY(0);
+  }
+  to {
+    transform: rotate(3deg) translateY(2px);
+  }
+}
+
+/* ───────────── buses ───────────── */
+
+.bus {
+  pointer-events: none;
+}
+
+.wheel {
+  animation: roll 0.8s linear infinite paused;
+}
+
+.bus[data-moving="true"] .wheel {
+  animation-play-state: running;
+}
+
+.busDoorA,
+.busDoorB {
+  transition: transform 0.35s ease;
+}
+
+.bus[data-doors="open"] .busDoorA {
+  transform: translateX(-12px);
+}
+
+.bus[data-doors="open"] .busDoorB {
+  transform: translateX(12px);
+}
+
+.bus[data-riders="false"] .riders {
+  display: none;
+}
+
+.belisha {
+  animation: belisha 1.6s steps(1) infinite;
+}
+
+@keyframes belisha {
+  50% {
+    fill: #f7d49a;
+  }
+}
+
+@keyframes roll {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+/* ───────────── the dog ───────────── */
+
+.dog {
+  cursor: pointer;
+  outline: none;
+}
+
+.dog:focus-visible {
+  filter: drop-shadow(0 0 0.5px #3b2b22) drop-shadow(0 0 6px #f3d27a);
+}
+
+.dogSit {
+  display: none;
+}
+
+.dog[data-pose="sit"] .dogStand {
+  display: none;
+}
+
+.dog[data-pose="sit"] .dogSit {
+  display: inline;
+}
+
+.legA,
+.legB {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.dog[data-pose="walk"] .legA {
+  animation: step 0.42s ease-in-out infinite alternate;
+}
+
+.dog[data-pose="walk"] .legB {
+  animation: step 0.42s ease-in-out infinite alternate-reverse;
+}
+
+.dog[data-pose="walk"] .dogHead {
+  animation: nod 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes step {
+  from {
+    transform: skewX(14deg);
+  }
+  to {
+    transform: skewX(-14deg);
+  }
+}
+
+@keyframes nod {
+  to {
+    transform: translateY(2px);
+  }
+}
+
+.tail {
+  transform-box: fill-box;
+  transform-origin: 100% 100%;
+  animation: wag 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes wag {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+.ear {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+.dog:hover .ear {
+  animation: perk 0.3s ease-out 2 alternate;
+}
+
+@keyframes perk {
+  to {
+    transform: rotate(-16deg);
+  }
+}
+
+.blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 5s infinite;
+}
+
+@keyframes blink {
+  0%,
+  95%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+.bubble {
+  animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
+/* ───────────── people ───────────── */
+
+.person,
+.dog {
+  --stride: 0.36s;
+}
+
+.person[data-gone="true"],
+.dog[data-gone="true"] {
+  display: none;
+}
+
+g.person {
+  pointer-events: none;
+}
+
+.viewSide,
+.viewFront,
+.viewBack,
+.legsSat,
+.legsFloor,
+.heldCoffee,
+.heldCookie {
+  display: none;
+}
+
+.person[data-face="side"] .viewNotSide,
+.person[data-face="back"] .tote,
+.person[data-action="sit"] .tote {
+  display: none;
+}
+
+.ball[data-gone="true"] {
+  display: none;
+}
+
+.ball {
+  pointer-events: none;
+}
+
+/* asleep: the whole dog, slowly */
+.dog[data-pose="sleep"] [data-cell] {
+  animation: breathe 2.2s ease-in-out infinite alternate;
+}
+
+.person[data-face="side"] .viewSide,
+.person[data-face="front"] .viewFront,
+.person[data-face="back"] .viewBack,
+.person[data-action="coffee"] .heldCoffee,
+.person[data-action="cookie"] .heldCookie {
+  display: inline;
+}
+
+.person[data-moving="true"] .swingA {
+  animation: swingLimb var(--stride) ease-in-out infinite alternate;
+}
+
+.person[data-moving="true"] .swingB {
+  animation: swingLimb var(--stride) ease-in-out infinite alternate-reverse;
+}
+
+@keyframes swingLimb {
+  from {
+    transform: rotate(27deg);
+  }
+  to {
+    transform: rotate(-27deg);
+  }
+}
+
+/* coming or going, arms and legs swing towards you, so they shorten instead */
+.person[data-moving="true"] :is(.viewFront, .viewBack) :is(.swingA, .swingB) {
+  animation-name: swingFlat;
+}
+
+@keyframes swingFlat {
+  from {
+    transform: rotate(5deg) scaleY(0.86);
+  }
+  to {
+    transform: rotate(-5deg) scaleY(1.02);
+  }
+}
+
+.person[data-moving="true"] .stepA {
+  animation: stepUp var(--stride) ease-in-out infinite alternate;
+}
+
+.person[data-moving="true"] .stepB {
+  animation: stepUp var(--stride) ease-in-out infinite alternate-reverse;
+}
+
+@keyframes stepUp {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-7px);
+  }
+}
+
+.person[data-moving="true"] :is(.bobUp, .upper) {
+  animation: bobWalk calc(var(--stride) / 1) ease-in-out infinite alternate;
+}
+
+@keyframes bobWalk {
+  from {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* standing about, breathing */
+g.person[data-moving="false"][data-action="none"] .upper {
+  animation: breathe 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    transform: translateY(-1.4px);
+  }
+}
+
+/* up to the mouth, and down again */
+.person[data-action="coffee"] .armHoldFront {
+  animation: sip 2.4s ease-in-out infinite;
+}
+
+.person[data-action="cookie"] .armHoldFront {
+  animation: munch 1.5s ease-in-out infinite;
+}
+
+@keyframes sip {
+  0%,
+  100% {
+    transform: rotate(38deg);
+  }
+  40%,
+  70% {
+    transform: rotate(118deg) scaleY(0.72);
+  }
+}
+
+@keyframes munch {
+  0%,
+  100% {
+    transform: rotate(70deg);
+  }
+  35%,
+  60% {
+    transform: rotate(116deg) scaleY(0.72);
+  }
+}
+
+.person[data-action="cookie"] .smile {
+  animation: chew 0.3s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes chew {
+  to {
+    transform: scale(0.6, 1.3);
+  }
+}
+
+.person[data-action="sit"] .legsUp {
+  display: none;
+}
+
+.person[data-action="sit"] .legsSat {
+  display: inline;
+}
+
+.person[data-action="sit"] .upper {
+  transform: translateY(40px);
+}
+
+.person[data-action="sit"][data-seat="floor"] .legsSat {
+  display: none;
+}
+
+.person[data-action="sit"][data-seat="floor"] .legsFloor {
+  display: inline;
+}
+
+.person[data-action="sit"][data-seat="floor"] .upper {
+  transform: translateY(33px);
+}
+
+.spot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spot 0.7s ease-out forwards;
+}
+
+@keyframes spot {
+  from {
+    transform: scale(0.3);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.bubbleAt {
+  pointer-events: none;
+}
+
+/* ───────────── the city and the coast ───────────── */
+
+.blinker {
+  animation: belishaOut 2.4s steps(1) infinite;
+}
+
+@keyframes belishaOut {
+  60% {
+    opacity: 0.25;
+  }
+}
+
+.ticker {
+  animation: ticker 26s linear infinite;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-420px);
+  }
+}
+
+.airwave {
+  animation: airwave 2.1s ease-out infinite;
+}
+
+@keyframes airwave {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  60% {
+    opacity: 1;
+  }
+}
+
+.spin {
+  animation: spin 3s linear infinite;
+}
+
+.onair,
+.bulb {
+  animation: glowing 1.2s steps(1) infinite;
+}
+
+.onair {
+  animation-duration: 5s;
+}
+
+@keyframes glowing {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.belt {
+  animation: belt 3s linear infinite;
+}
+
+@keyframes belt {
+  to {
+    transform: translateX(36px);
+  }
+}
+
+.puff {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: puff 6.6s linear infinite;
+}
+
+@keyframes puff {
+  0% {
+    transform: translate(0, 20px) scale(0.3);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(34px, -110px) scale(1.25) rotate(50deg);
+    opacity: 0;
+  }
+}
+
+.paddle {
+  animation: paddle 16s ease-in-out infinite alternate;
+}
+
+@keyframes paddle {
+  from {
+    transform: translateX(-34px);
+  }
+  to {
+    transform: translateX(52px);
+  }
+}
+
+.beam {
+  opacity: 0;
+  transition: opacity 1.4s;
+}
+
+.town[data-dusk="true"] .beam {
+  opacity: 0.55;
+  animation: beam 7s ease-in-out infinite;
+}
+
+@keyframes beam {
+  50% {
+    opacity: 0.1;
+  }
+}
+
+.nearest {
+  pointer-events: none;
+}
+
+/* ───────────── the drain ───────────── */
+
+.critter {
+  transform: translateY(80px);
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.drain[data-up="true"] .critter {
+  transform: translateY(0);
+}
+
+.tune {
+  animation: tune 2.2s ease-out infinite backwards;
+}
+
+@keyframes tune {
+  from {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(10px, -90px);
+    opacity: 0;
+  }
+}
+
+.squirrel {
+  animation: peep 0.3s ease-out;
+}
+
+@keyframes peep {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+
+.critterSays {
+  pointer-events: none;
+}
+
+/* On tall phones the street sits lower and the local paper fills the sky. */
+.clipping {
+  display: none;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .clipping {
+    position: absolute;
+    z-index: 4;
+    top: calc(max(16px, env(safe-area-inset-top)) + 64px);
+    left: 16px;
+    right: 16px;
+    display: grid;
+    gap: 2px;
+    max-width: 420px;
+    padding: 12px 14px 14px;
+    background: #f7f1e3;
+    background-image: var(--k-grain);
+    color: var(--k-ink);
+    text-decoration: none;
+    box-shadow: 0 1px 0 rgba(59, 43, 34, 0.25), 0 12px 24px -14px rgba(30, 20, 10, 0.5);
+    transform: rotate(-1.2deg);
+    clip-path: polygon(0 3%, 4% 0, 30% 2%, 60% 0, 96% 2%, 100% 0, 99% 50%, 100% 97%, 70% 100%, 40% 98%, 8% 100%, 0 96%, 1% 50%);
+  }
+}
+
+@media (max-aspect-ratio: 3/4) and (max-height: 640px) {
+  .clipping {
+    display: none;
+  }
+}
+
+.clipMast {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 1.5px solid var(--k-ink);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+.clipSection {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--k-ink-soft);
+}
+
+.clipHead {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 19px;
+  line-height: 1.2;
+}
+
+/* ───────────── bottom bar & directory ───────────── */
+
+.bottomBar {
+  position: absolute;
+  z-index: 6;
+  left: clamp(12px, 3vw, 32px);
+  right: clamp(12px, 3vw, 32px);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.sign {
+  pointer-events: auto;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 18px 8px;
+  border: 0;
+  background: var(--k-wood-grain);
+  color: var(--k-cream);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 3px;
+  box-shadow: 0 2px 0 var(--k-wood-dark), 0 10px 16px -10px rgba(30, 20, 10, 0.7);
+  transform: rotate(-1.5deg);
+  transition: transform 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+  cursor: pointer;
+}
+
+.sign:hover,
+.sign:focus-visible {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.sign:focus-visible {
+  outline: 3px solid #f3d27a;
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(251, 246, 236, 0.85);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 19px;
+  white-space: nowrap;
+  animation: hintFade 9s ease forwards;
+}
+
+@keyframes hintFade {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.slips {
+  position: absolute;
+  z-index: 7;
+  right: clamp(12px, 3vw, 32px);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: flex-end;
+  width: min(440px, calc(100vw - 24px));
+  pointer-events: none;
+}
+
+/* on a phone the slip goes in the sky, where it covers nobody */
+@media (max-width: 760px) {
+  .slips {
+    top: calc(max(16px, env(safe-area-inset-top)) + 58px);
+    bottom: auto;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 760px) and (max-aspect-ratio: 3/4) {
+  .town[data-slip] .clipping {
+    display: none;
+  }
+}
+
+.slip {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: min(260px, 100%);
+  max-width: 100%;
+  padding: 10px 14px 12px;
+  background: var(--k-grain-soft), #fbf6ec;
+  color: var(--k-ink);
+  box-shadow: 0 1px 0 rgba(59, 43, 34, 0.3), 0 14px 26px -14px rgba(30, 20, 10, 0.65);
+  clip-path: polygon(0 4%, 3% 0, 30% 3%, 62% 0, 97% 3%, 100% 0, 99.4% 50%, 100% 96%, 70% 100%, 38% 97%, 4% 100%, 0 95%, 0.6% 50%);
+  animation: slipIn 0.32s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+@keyframes slipIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) rotate(1deg);
+  }
+}
+
+.slipText {
+  display: grid;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.slipTour .slipText {
+  flex-basis: 100%;
+}
+
+.slipText strong {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 26px;
+  line-height: 1.05;
+}
+
+.slipText span {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.slipText small {
+  font-size: 13px;
+  color: var(--k-ink-soft);
+}
+
+.slipStamp {
+  padding: 2px 10px;
+  border: 2px solid var(--k-brick);
+  color: var(--k-brick);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 19px;
+  font-weight: 700;
+  transform: rotate(-5deg);
+}
+
+.fares {
+  display: grid;
+  gap: 6px;
+}
+
+.fareRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.route {
+  display: inline-grid;
+  place-items: center;
+  min-width: 42px;
+  height: 34px;
+  padding: 0 8px;
+  border: 2px solid var(--k-ink);
+  background: #2f5d8a;
+  color: #fbf6ec;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.route[data-bus="town"] {
+  background: #b9527a;
+}
+
+.fare {
+  min-height: 40px;
+  padding: 4px 10px;
+  border: 0;
+  border-bottom: 2px dashed rgba(59, 43, 34, 0.45);
+  background: none;
+  color: inherit;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.fare:hover {
+  color: var(--k-brick);
+  border-bottom-style: solid;
+}
+
+/* who's out */
+.us {
+  position: relative;
+  pointer-events: auto;
+}
+
+.usBtn {
+  display: flex;
+  align-items: flex-end;
+  min-height: 48px;
+  padding: 0 6px;
+  border: 2px solid var(--k-ink);
+  border-radius: 3px;
+  background: var(--k-grain-soft), #f6ecd8;
+  box-shadow: 0 2px 0 var(--k-ink);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.usBtn svg + svg {
+  margin-left: -10px;
+}
+
+.usMenu {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  z-index: 21;
+  width: 250px;
+  padding: 12px 14px;
+  background: var(--k-grain-soft), #fbf6ec;
+  box-shadow: 0 1px 0 rgba(59, 43, 34, 0.3), 0 16px 30px -14px rgba(30, 20, 10, 0.6);
+  transform: rotate(0.5deg);
+}
+
+.usMenu p {
+  margin: 0 0 4px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.usRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 2px 4px;
+  border: 0;
+  border-top: 1.5px dashed rgba(59, 43, 34, 0.3);
+  background: none;
+  color: inherit;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.usFaces {
+  display: flex;
+  width: 76px;
+}
+
+.usFaces svg + svg {
+  margin-left: -12px;
+}
+
+.usRow[aria-checked="true"] > span:last-child {
+  text-decoration: underline wavy var(--k-brick);
+  text-underline-offset: 5px;
+}
+
+.usRow:hover,
+.usSwap:hover {
+  background: rgba(216, 167, 72, 0.2);
+}
+
+.usSwap {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px;
+  border: 0;
+  border-top: 1.5px dashed rgba(59, 43, 34, 0.3);
+  background: none;
+  color: var(--k-brick-deep);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.doings {
+  display: flex;
+  gap: 2px;
+  pointer-events: auto;
+}
+
+.doings button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 2px #fbf6ec) drop-shadow(0 0 1px #fbf6ec);
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.doings button:hover {
+  transform: translateY(-4px) rotate(-6deg);
+}
+
+@media (max-width: 420px) {
+  .fareRow {
+    gap: 2px;
+  }
+  .fare {
+    padding: 4px 6px;
+    font-size: 19.5px;
+  }
+  .sign {
+    padding-inline: 12px;
+    font-size: 21px;
+  }
+  .bottomBar {
+    gap: 8px;
+  }
+  .doings button {
+    width: 42px;
+  }
+}
+
+@media (max-width: 760px) {
+  .bottomBar .hint {
+    display: none;
+  }
+}
+
+.directory {
+  position: absolute;
+  z-index: 20;
+  left: clamp(12px, 3vw, 32px);
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 60px);
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 140px);
+  overflow: auto;
+  padding: 20px 22px 16px;
+  background: var(--k-paper, #fbf6ec);
+  background-image: var(--k-grain);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(59, 43, 34, 0.25), 0 18px 40px -16px rgba(30, 20, 10, 0.55);
+  transform: rotate(-0.6deg);
+  animation: dirIn 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+@keyframes dirIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(-0.6deg);
+  }
+}
+
+.dirHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.dirTitle {
+  margin: 4px 0 8px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* the street as a one-line tube map */
+.dirLine {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0 6px;
+}
+
+.dirLine button {
+  position: relative;
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  min-height: 66px;
+  padding: 26px 2px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dirLine button::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--k-brick);
+}
+
+.dirLine button:first-child::before {
+  left: 50%;
+}
+
+.dirLine button:last-child::before {
+  right: 50%;
+}
+
+.dirLine button::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: calc(50% - 8px);
+  width: 12px;
+  height: 12px;
+  border: 3px solid var(--k-ink);
+  border-radius: 50%;
+  background: #fbf6ec;
+}
+
+.dirLine button[aria-pressed="true"]::after {
+  background: var(--k-ink);
+}
+
+.dirLine button[aria-pressed="true"] span {
+  font-weight: 700;
+}
+
+.dirLine button[data-here]::after {
+  background: var(--k-mustard);
+}
+
+.dirLine small {
+  color: var(--k-brick-deep);
+  font-size: 12px;
+}
+
+.dirSub {
+  margin: 12px 0 4px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--k-ink-soft);
+}
+
+.dirList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dirList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1.5px dashed rgba(59, 43, 34, 0.28);
+}
+
+.glyph {
+  flex: none;
+}
+
+.dirName {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  min-height: 52px;
+  align-content: center;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.dirName span {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.dirName small {
+  font-size: 14px;
+  line-height: 1.25;
+  color: var(--k-ink-soft);
+}
+
+.dirName:hover span,
+.dirName:focus-visible span {
+  color: var(--k-brick);
+  text-decoration: underline wavy;
+  text-underline-offset: 4px;
+}
+
+.dirWalk {
+  flex: none;
+  min-width: 48px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--k-brick-deep);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ───────────── the wardrobe ───────────── */
+
+.ward {
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  gap: 18px 24px;
+  align-items: start;
+}
+
+.ward > :last-child {
+  grid-column: 1 / -1;
+}
+
+.wardMirror {
+  position: sticky;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.wardGlass {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  width: 100%;
+  padding: 18px 8px 12px;
+  border: 9px solid #8a5a3b;
+  background: #dfe6e2;
+  box-shadow: inset 0 0 0 2px var(--k-ink), 0 0 0 2px var(--k-ink);
+}
+
+.wardGlass > :first-child {
+  grid-column: 1 / -1;
+}
+
+.wardRail {
+  display: grid;
+  gap: 14px;
+}
+
+.wardSet {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.wardSet legend {
+  margin-bottom: 4px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.wardPick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.wardPick label {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.wardPick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.wardPick small {
+  font-size: 12.5px;
+  color: var(--k-ink-soft);
+}
+
+.wardPick label:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.wardPick label:has(input:disabled) span {
+  opacity: 0.6;
+}
+
+.wardPick input:checked + span {
+  text-decoration: underline 3px var(--k-mustard);
+  text-underline-offset: 5px;
+  font-weight: 700;
+}
+
+.wardPick label:has(input:focus-visible) {
+  outline: 3px solid var(--k-mustard);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .ward {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .wardMirror {
+    position: static;
+  }
+  .wardGlass {
+    grid-template-columns: auto auto auto;
+    align-items: end;
+  }
+  .wardGlass > :first-child {
+    grid-column: auto;
+  }
+}
+
+.dirActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.dirFoot {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--k-ink-soft);
+}
+
+/* ───────────── plaque dialog ───────────── */
+
+.plaque p {
+  margin: 0 0 12px;
+}
+
+.plaqueDisc {
+  float: right;
+  display: grid;
+  place-content: center;
+  width: 118px;
+  height: 118px;
+  margin: 0 0 10px 16px;
+  padding: 12px;
+  border-radius: 50%;
+  border: 3px solid #fbf6ec;
+  outline: 2.5px solid var(--k-ink);
+  color: #fbf6ec;
+  text-align: center;
+  font-family: var(--k-font-display), Georgia, serif;
+  line-height: 1.1;
+}
+
+.plaqueDisc span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.plaqueDisc small {
+  margin-top: 4px;
+  font-size: 11px;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.plaqueSub {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 22px;
+  color: var(--k-ink-soft);
+}
+
+.plaqueLinks {
+  clear: both;
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 16px;
+}
+
+.plaqueLink {
+  display: block;
+  padding: 8px 10px;
+  background: rgba(59, 43, 34, 0.05);
+  border-left: 3px solid var(--k-brick);
+  color: inherit;
+  text-decoration: none;
+}
+
+.plaqueLink span {
+  display: block;
+  font-size: 13px;
+  color: var(--k-ink-soft);
+}
+
+.plaqueLink:hover {
+  background: rgba(59, 43, 34, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .loiter,
+  .bird,
+  .sway,
+  .swing,
+  .plankSwing,
+  .flag,
+  .smoke,
+  .waves,
+  .bob,
+  .wheel,
+  .tail,
+  .blink,
+  .lampLight,
+  .dog .legA,
+  .dog .legB,
+  .dog .dogHead,
+  .belisha,
+  .blinker,
+  .ticker,
+  .airwave,
+  .spin,
+  .onair,
+  .bulb,
+  .belt,
+  .puff,
+  .paddle,
+  .tune,
+  .squirrel,
+  .beam,
+  .spot {
+    animation: none !important;
+  }
+  .bus {
+    display: none;
+  }
+  .hint {
+    animation: none;
+  }
+}
+
+/* "as it was drawn": a swatch with no dye in it */
+.asDrawn {
+  background: repeating-linear-gradient(45deg, #fbf6ec 0 6px, #e0d2b8 6px 8px);
+}

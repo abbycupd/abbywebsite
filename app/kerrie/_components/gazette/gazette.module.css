@@ -1,0 +1,298 @@
+/* The Gazette: a broadsheet front page, set by hand. */
+
+.page {
+  min-height: 100dvh;
+  background: var(--k-grain-soft), #d9d2c3;
+}
+
+.wrap {
+  padding: clamp(14px, 3vw, 36px) clamp(10px, 3vw, 28px) 70px;
+}
+
+.paper {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 34px);
+  background: #f4efe3;
+  background-image: var(--k-grain-soft);
+  color: #1f1a16;
+  font-family: var(--k-font-display), Georgia, serif;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15), 0 24px 40px -24px rgba(30, 20, 10, 0.6);
+  transform: rotate(-0.25deg);
+}
+
+.masthead {
+  text-align: center;
+  border-bottom: 4px double #1f1a16;
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+.ears {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.ears span {
+  max-width: 220px;
+  padding: 6px 8px;
+  border: 1px solid #1f1a16;
+}
+
+.ears span:last-child {
+  text-align: right;
+}
+
+@media (max-width: 620px) {
+  .ears {
+    display: none;
+  }
+}
+
+.name {
+  margin: 8px 0 0;
+  font-size: clamp(34px, 7vw, 76px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variation-settings: "SOFT" 0, "WONK" 1;
+}
+
+.motto {
+  margin: 6px 0 10px;
+  font-style: italic;
+  font-size: 15px;
+}
+
+.dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  border-top: 1.5px solid #1f1a16;
+  border-bottom: 1.5px solid #1f1a16;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.edition select {
+  min-height: 36px;
+  padding: 2px 8px;
+  border: 1px solid #1f1a16;
+  background: transparent;
+  font: inherit;
+  text-transform: none;
+  letter-spacing: 0;
+  cursor: pointer;
+}
+
+.quiet {
+  padding: 40px 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 20px;
+}
+
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 26px;
+}
+
+@media (max-width: 820px) {
+  .front {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.story {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.story:hover .leadHead,
+.story:hover .head2,
+.story:hover .head3,
+.story:focus-visible .leadHead,
+.story:focus-visible .head2,
+.story:focus-visible .head3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a3b2b;
+}
+
+.leadHead {
+  font-size: clamp(30px, 4.4vw, 50px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+
+.byline {
+  font-size: 13px;
+  font-style: italic;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(31, 26, 22, 0.4);
+}
+
+.leadBody {
+  columns: 2 220px;
+  column-gap: 22px;
+  column-rule: 1px solid rgba(31, 26, 22, 0.25);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.leadBody::first-letter {
+  float: left;
+  margin: 4px 6px 0 0;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 0.8;
+}
+
+.seconds {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px 22px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 3px solid #1f1a16;
+}
+
+.head2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.head3 {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.side {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(31, 26, 22, 0.4);
+}
+
+@media (max-width: 820px) {
+  .side {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 3px solid #1f1a16;
+    padding-top: 14px;
+  }
+}
+
+.box {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(31, 26, 22, 0.4);
+}
+
+.boxTitle {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  margin: 0;
+  font-size: 15px;
+}
+
+.numbers dd {
+  margin: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.word {
+  font-size: 18px;
+  font-style: italic;
+  color: #8a3b2b;
+}
+
+.upcoming {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  display: grid;
+  gap: 4px;
+}
+
+.briefs {
+  margin-top: 26px;
+  padding-top: 10px;
+  border-top: 4px double #1f1a16;
+}
+
+.briefsTitle {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.briefCols {
+  columns: 3 220px;
+  column-gap: 22px;
+  column-rule: 1px solid rgba(31, 26, 22, 0.25);
+}
+
+.brief {
+  break-inside: avoid;
+  margin-bottom: 14px;
+}
+
+.foot {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1.5px solid #1f1a16;
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+}

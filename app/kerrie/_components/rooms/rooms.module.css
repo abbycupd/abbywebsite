@@ -1,0 +1,299 @@
+/* Shared by the newer rooms: a picture at the top you can point at, tabs of
+   cardboard, and the chalked score board. */
+
+.scene {
+  position: relative;
+  border-bottom: 3px solid var(--k-ink);
+  background: #e9d9bb;
+  overflow: hidden;
+}
+
+.scene > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 240px;
+  max-height: 60vh;
+}
+
+/* Small screens: the whole picture, to push along with a thumb. */
+@media (max-width: 760px) {
+  .scene {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .scene > svg {
+    width: 820px;
+    max-height: none;
+  }
+}
+
+.spot {
+  cursor: pointer;
+  outline: none;
+}
+
+.spot > * {
+  transition: transform 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.spot:hover > *,
+.spot:focus-visible > * {
+  transform: scale(1.04) rotate(-0.8deg);
+}
+
+.spot:focus-visible {
+  filter: drop-shadow(0 0 0.5px #3b2b22) drop-shadow(0 0 7px #d8a748);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 clamp(12px, 3vw, 28px);
+  background: var(--k-grain-soft), #d9c39b;
+  border-bottom: 3px solid var(--k-ink);
+}
+
+.tabs button {
+  margin: 10px 0 -3px;
+  padding: 8px 18px 9px;
+  border: 2.5px solid var(--k-ink);
+  border-bottom: 0;
+  border-radius: 9px 12px 0 0;
+  background: #c9ad7c;
+  color: var(--k-ink);
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  background: var(--k-paper);
+  padding-bottom: 13px;
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.h2 {
+  margin: 0 0 14px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-weight: 600;
+  font-size: clamp(24px, 3.4vw, 32px);
+  line-height: 1.1;
+}
+
+.section {
+  margin-bottom: 46px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+
+.head .h2 {
+  margin: 0;
+}
+
+.none {
+  margin: 0;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  color: var(--k-ink-soft);
+}
+
+.quiet {
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--k-ink-soft);
+  font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.quiet:hover {
+  color: var(--k-ink);
+}
+
+.star {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  border: 0;
+  background: none;
+  color: var(--k-ink);
+  cursor: pointer;
+}
+
+/* ───────────── the score board ───────────── */
+
+.scores {
+  padding: 16px 20px 14px;
+  border: 6px solid var(--k-wood);
+  outline: 2px solid var(--k-ink);
+  background: #2c3a35;
+  color: #f3ecdb;
+}
+
+.scores h3 {
+  margin: 0 0 8px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 24px;
+  line-height: 1;
+  color: #f3db8c;
+}
+
+.scores ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+.scores li {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 2px dotted rgba(243, 236, 219, 0.35);
+}
+
+.scores li b {
+  font-variant-numeric: tabular-nums;
+}
+
+.leading span::after {
+  content: " ←";
+  color: #f3db8c;
+}
+
+.scores small {
+  display: block;
+  margin-top: 8px;
+  font-size: 13.5px;
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spot > * {
+    transition: none;
+  }
+}
+
+/* ───────────── a passport page ───────────── */
+
+.passport {
+  padding: 18px clamp(14px, 3vw, 28px) 26px;
+  background:
+    repeating-radial-gradient(circle at 50% 120%, transparent 0 13px, rgba(111, 142, 166, 0.2) 13px 14.5px),
+    #f3ead3;
+  border: 2.5px solid var(--k-ink);
+  border-left-width: 12px;
+  border-left-color: #6a2c36;
+}
+
+.passportTop {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 8px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.passportTop span {
+  font-weight: 400;
+}
+
+.passport ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ───────────── entries in a paper log ───────────── */
+
+.log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.log > li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 4px 18px;
+  padding: 16px 0;
+  border-bottom: 2px dotted rgba(59, 43, 34, 0.35);
+}
+
+.when {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 21px;
+  line-height: 1.1;
+  color: var(--k-ink-soft);
+}
+
+.log h3 {
+  margin: 0 0 2px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.log p {
+  margin: 2px 0 0;
+  white-space: pre-wrap;
+}
+
+.prints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.print {
+  width: 150px;
+  height: 112px;
+  object-fit: cover;
+  border: 6px solid #fff;
+  border-bottom-width: 14px;
+  box-shadow: 0 5px 12px -5px rgba(59, 43, 34, 0.6);
+}
+
+.print:nth-child(even) {
+  transform: rotate(1.6deg);
+}
+
+.print:nth-child(odd) {
+  transform: rotate(-1.4deg);
+}
+
+@media (max-width: 560px) {
+  .log > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .when {
+    grid-column: 1 / -1;
+  }
+}

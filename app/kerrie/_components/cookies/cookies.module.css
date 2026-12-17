@@ -1,0 +1,292 @@
+/* The Cookie Club: cake-stand podium, league table, minutes. */
+
+.page {
+  background: var(--k-grain-soft), #f1e3d0;
+}
+
+.motto {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 22px;
+  color: var(--k-ink-soft);
+}
+
+.cookieArt {
+  display: block;
+  flex: none;
+}
+
+/* podium */
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(8px, 4vw, 48px);
+  margin: 10px auto 40px;
+  padding-bottom: 6px;
+  border-bottom: 10px solid #8a5a3b;
+  border-radius: 0 0 4px 4px;
+  max-width: 760px;
+}
+
+.stand {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  max-width: 220px;
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.stand:hover .cookieArt,
+.stand:focus-visible .cookieArt {
+  transform: rotate(-8deg) translateY(-4px);
+}
+
+.stand .cookieArt {
+  transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.plate {
+  width: 80%;
+  height: 12px;
+  margin-top: -8px;
+  border: 2.5px solid var(--k-ink);
+  border-radius: 50%;
+  background: #fbf8f1;
+}
+
+.place1 .plate::after,
+.place2 .plate::after,
+.place3 .plate::after {
+  content: "";
+  display: block;
+  width: 10px;
+  margin: 8px auto 0;
+  border: 2.5px solid var(--k-ink);
+  border-top: 0;
+  background: #fbf8f1;
+}
+
+.place1 .plate::after {
+  height: 64px;
+}
+
+.place2 .plate::after {
+  height: 36px;
+}
+
+.place3 .plate::after {
+  height: 16px;
+}
+
+.place1 .plate {
+  margin-bottom: 72px;
+}
+
+.place2 .plate {
+  margin-bottom: 44px;
+}
+
+.place3 .plate {
+  margin-bottom: 24px;
+}
+
+.rosette {
+  position: absolute;
+  top: -6px;
+  left: 8%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--k-brick);
+  color: var(--k-cream);
+  font-family: var(--k-font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 0 0 3px var(--k-cream), 0 0 0 5px var(--k-ink);
+}
+
+.place1 .rosette {
+  background: var(--k-mustard);
+  color: var(--k-ink);
+}
+
+.standName {
+  margin-top: 6px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.05;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+.standFrom {
+  font-size: 14px;
+  color: var(--k-ink-soft);
+}
+
+.standScore {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+/* league table */
+.league {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.leagueTitle {
+  margin: 0 0 10px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-style: italic;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--k-ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 32px 52px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 6px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(59, 43, 34, 0.35);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rows li:nth-child(odd) .row {
+  background: rgba(255, 250, 240, 0.55);
+}
+
+.row:hover,
+.row:focus-visible {
+  background: rgba(216, 167, 72, 0.18) !important;
+}
+
+.rank {
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.what {
+  display: grid;
+  min-width: 0;
+}
+
+.type {
+  font-family: var(--k-font-hand), cursive;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.from {
+  font-size: 14px;
+  color: var(--k-ink-soft);
+}
+
+.note {
+  font-size: 14px;
+  color: var(--k-ink-soft);
+  font-style: italic;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.marks {
+  display: flex;
+  gap: 10px;
+}
+
+.mark {
+  display: grid;
+  justify-items: center;
+  min-width: 44px;
+  font-family: var(--k-font-display), Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mark small {
+  font-family: var(--k-font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--k-ink-soft);
+}
+
+.markTotal {
+  color: var(--k-brick);
+}
+
+@media (max-width: 640px) {
+  .standName {
+    font-size: 19px;
+  }
+  .row {
+    grid-template-columns: 26px 52px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+  .marks,
+  .row > :last-child {
+    grid-column: 3;
+  }
+  .note {
+    white-space: normal;
+  }
+}
+
+/* minutes */
+.minutes {
+  max-width: 640px;
+  margin: 44px auto 0;
+  padding: 20px 24px;
+  background: #fbf8f1;
+  box-shadow: var(--k-shadow);
+  transform: rotate(0.6deg);
+}
+
+.minutesTitle {
+  margin: 0 0 8px;
+  font-family: var(--k-font-hand), cursive;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.minutes ul {
+  margin: 0;
+  padding-left: 18px;
+  list-style: "– ";
+  display: grid;
+  gap: 4px;
+}

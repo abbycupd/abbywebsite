@@ -1,0 +1,132 @@
+/* archives: tear-off calendar pages pinned along the top of the book */
+
+.strip {
+  margin: 0 0 34px;
+  padding-bottom: 26px;
+  border-bottom: 2px dashed rgba(70, 45, 25, 0.25);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.h {
+  margin: 0;
+  font-family: var(--k-font-hand);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #5a3a22;
+}
+
+.pages {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 10px 4px 14px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  align-items: flex-start;
+}
+
+.pages > li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  transform: rotate(var(--r, 0deg));
+}
+
+.page {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: clamp(140px, 40vw, 168px);
+  padding: 0 12px 14px;
+  border: 2px solid #2b211b;
+  border-radius: 2px;
+  background: #fffaf0;
+  color: #2b211b;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #2b211b;
+  transition: transform 0.15s;
+}
+
+.page:hover,
+.page:focus-visible {
+  transform: translateY(-3px);
+}
+
+.page::before {
+  /* the two ring holes at the top */
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 70px;
+  height: 8px;
+  translate: -50% 0;
+  background: radial-gradient(circle, #fffaf0 2.5px, transparent 3.5px) 0 0 / 35px 8px repeat-x;
+}
+
+.month {
+  justify-self: stretch;
+  margin: 0 -12px;
+  padding: 12px 0 5px;
+  background: #b5452e;
+  color: #fffaf0;
+  font-family: var(--k-font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.page[data-soon] .month {
+  background: #2f6b4f;
+}
+
+.day {
+  font-family: var(--k-font-display);
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  margin-top: 4px;
+}
+
+.page[data-soon] .day {
+  /* a hand-drawn ring around the day */
+  border: 2.5px solid #b5452e;
+  border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+  padding: 0 12px;
+}
+
+.title {
+  margin-top: 4px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.when {
+  margin-top: 4px;
+  font-family: var(--k-font-hand);
+  font-size: 1.1rem;
+  color: #8a5a32;
+}
+
+.note {
+  margin-top: 6px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #5c4b3e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
+  }
+}
