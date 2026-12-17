@@ -176,7 +176,7 @@ export function Cinema() {
 
   return (
     <div className={cx(lb.page, c.page)}>
-      <SectionHeader title={`${lex.townName} cinema`} meta={plural(items.length, "title")} />
+      <SectionHeader title={`${lex.townName} cinema`} place="cinema" meta={plural(items.length, "title")} />
 
       {/* the marquee */}
       <div className={c.marquee}>

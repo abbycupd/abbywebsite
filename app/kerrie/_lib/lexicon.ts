@@ -5,7 +5,13 @@ import { useData } from "./store";
 import { LEXICON_DEFAULTS, type LexiconKey } from "./data/demo-data";
 import { storage } from "./storage";
 
-export type Lexicon = Record<LexiconKey, string>;
+export type Lexicon = Record<LexiconKey, string> & {
+  /** New names and descriptions for the built-in places, by place id. */
+  places: Record<string, { name?: string; sub?: string }>;
+};
+
+/** Where a built-in place's own name or description is kept. */
+export const placeKey = (id: string, part: "name" | "sub") => `place-${id}-${part}`;
 
 /**
  * The town's private vocabulary: sign text, nicknames and in-jokes. Code only
@@ -15,9 +21,12 @@ export type Lexicon = Record<LexiconKey, string>;
 export function useLexicon(): Lexicon {
   const { data } = useData();
   return useMemo(() => {
-    const out: Lexicon = { ...LEXICON_DEFAULTS };
+    const out: Lexicon = { ...LEXICON_DEFAULTS, places: {} };
     for (const e of data.lexicon) {
-      if (e.id in out && e.value.trim()) out[e.id as LexiconKey] = e.value;
+      if (!e.value.trim()) continue;
+      const place = /^place-([a-z]+)-(name|sub)$/.exec(e.id);
+      if (place) out.places[place[1]] = { ...out.places[place[1]], [place[2]]: e.value };
+      else if (e.id in LEXICON_DEFAULTS) out[e.id as LexiconKey] = e.value;
     }
     return out;
   }, [data.lexicon]);

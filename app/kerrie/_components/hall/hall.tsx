@@ -16,7 +16,8 @@ import { useLooks } from "../town/wardrobe";
 import { useDogSheet } from "../rooms/us";
 import { useToast } from "../providers";
 import { useData } from "../../_lib/store";
-import { LEXICON_DEFAULTS, useLexicon, type LexiconKey } from "../../_lib/lexicon";
+import { LEXICON_DEFAULTS, placeKey, useLexicon, type LexiconKey } from "../../_lib/lexicon";
+import { destinations, type DestId } from "../../_lib/town/plan";
 import { CELL, DOG_CELL, DOG_POSE } from "../../_lib/art";
 import { linkHost, safeLink } from "../../_lib/links";
 import { compare, gather, putBack, readRecords, type Comparison, type TownRecords } from "../../_lib/records";
@@ -31,7 +32,7 @@ export function Hall() {
   const [tab, setTab] = useTab<Tab>(TABS.map(([id]) => id), "town");
   return (
     <Room
-      title="the town hall"
+      title="the town hall" place="hall"
       meta="mind the polish"
       tabs={<Tabs label="Departments" tabs={TABS} value={tab} onPick={setTab} />}
       scene={
@@ -103,7 +104,7 @@ function Buildings() {
   return (
     <>
       <div className={r.head}>
-        <p style={{ margin: 0, maxWidth: "60ch" }}>Our own buildings: what they&apos;re called, where they stand and what&apos;s behind the door. The shops run themselves.</p>
+        <p style={{ margin: 0, maxWidth: "60ch" }}>Our own buildings: what they&apos;re called, where they stand and what&apos;s behind the door. The shops are further down.</p>
         <button type="button" className={`${k.btn} ${k.btnPrimary}`} onClick={() => setEditing("new")}>
           build something
         </button>
@@ -132,8 +133,62 @@ function Buildings() {
         );
       })}
       {!data.landmarks.length && <Nothing>No buildings of our own yet.</Nothing>}
+      <Shops />
       <LandmarkEditor editing={editing} onClose={() => setEditing(null)} />
     </>
+  );
+}
+
+const SHOPS: DestId[] = ["notices", "coffee", "bakeries", "cookies", "wishlist", "gazette", "dictionary", "library", "archives", "radio", "cinema", "crumbs", "arcade", "travel", "post", "hall", "park", "surf", "beach", "map"];
+/** These are named under "signs & words" already; only their description is here. */
+const NAMED_ELSEWHERE: DestId[] = ["coffee", "beach"];
+
+/** The places that come with the town. They can be renamed and described, not knocked down. */
+function Shops() {
+  const { data, save, remove } = useData();
+  const lex = useLexicon();
+  const toast = useToast();
+  const [typed, setTyped] = useState<Record<string, string>>({});
+  const now = destinations(lex);
+  const first = destinations({ ...lex, places: {} });
+  const keep = async (key: string, shown: string, original: string) => {
+    if (!(key in typed)) return;
+    const v = typed[key].trim();
+    const old = data.lexicon.find((e) => e.id === key);
+    let ok = true;
+    if (v !== shown) {
+      if (v && v !== original) ok = await save("lexicon", { ...(old ?? BLANK_META), id: key, value: v });
+      else if (old) ok = await remove("lexicon", key);
+      if (ok) toast(v && v !== original ? "Repainted." : "Back to how it was.");
+    }
+    if (ok) setTyped(({ [key]: _, ...rest }) => rest);
+  };
+  const box = (id: DestId, part: "name" | "sub") => {
+    const key = placeKey(id, part);
+    const field = part === "name" ? "title" : "blurb";
+    const shown = now[id][field];
+    const original = first[id][field];
+    return (
+      <div className={k.field}>
+        <label className={k.fieldLabel} htmlFor={key}>
+          {part === "name" ? original : NAMED_ELSEWHERE.includes(id) ? `about ${now[id].title}` : "a line about it"}
+        </label>
+        <input id={key} className={k.input} value={typed[key] ?? shown} maxLength={part === "name" ? 24 : 70} placeholder={original} aria-label={part === "name" ? `Name of ${original}` : `About ${now[id].title}`} onChange={(e) => setTyped((t) => ({ ...t, [key]: e.target.value }))} onBlur={() => void keep(key, shown, original)} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} />
+      </div>
+    );
+  };
+  return (
+    <Section title="The shops and the rest">
+      <p className={k.fieldHint}>These came with the town. Saved as you leave each box. Empty one to put it back to how it came.</p>
+      <ul className={s.shops}>
+        {SHOPS.map((id) => (
+          <li key={id}>
+            {!NAMED_ELSEWHERE.includes(id) && box(id, "name")}
+            {box(id, "sub")}
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 

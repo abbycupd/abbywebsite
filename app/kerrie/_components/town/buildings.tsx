@@ -727,7 +727,7 @@ export function university(x: number, o: { seed: number }): Drawn {
 
 /* ───────────────────────── destinations ───────────────────────── */
 
-export function archives(x: number): Drawn {
+export function archives(x: number, o: { name: string }): Drawn {
   const w = 300;
   const top = BASE - 236;
   const wins: Rect[] = [
@@ -744,8 +744,8 @@ export function archives(x: number): Drawn {
         <circle cx={x + w / 2} cy={top - 54} r={14} className={s.glass} stroke={INK} strokeWidth={2.2} />
         <path d={`M${x + w / 2 - 14} ${top - 54}h28M${x + w / 2} ${top - 68}v28`} stroke={INK} strokeWidth={1.4} />
         <rect x={x - 4} y={top - 30} width={w + 8} height={30} fill="#ddcfb2" stroke={INK} strokeWidth={2.5} />
-        <text x={x + w / 2} y={top - 9} textAnchor="middle" style={DISPLAY} fontSize={17} letterSpacing="0.3em" fontWeight={600} fill={INK}>
-          THE ARCHIVES
+        <text x={x + w / 2} y={top - 9} textAnchor="middle" style={DISPLAY} fontSize={fit(o.name, 210, 17, 1.03).fontSize} letterSpacing="0.3em" fontWeight={600} fill={INK}>
+          {o.name.toUpperCase()}
         </text>
         <rect x={x + 8} y={top} width={w - 16} height={BASE - top} fill="#e6dcc6" stroke={INK} strokeWidth={3} />
         <rect x={x + 8} y={top} width={w - 16} height={BASE - top} fill="url(#rv-ashlar)" />
@@ -774,7 +774,7 @@ export const GABLE_W = 340;
 
 const MINI = ["#f3db8c", "#f1bcaa", "#f8f2e4", "#bed4de", "#d8bd95", "#cadbb0", "#d8c8e1"];
 
-export function gable(x: number, o: { seed: number; count: number }): Drawn {
+export function gable(x: number, o: { name: string; seed: number; count: number }): Drawn {
   const w = GABLE_W;
   const apex = 250;
   const eave = 380;
@@ -823,8 +823,8 @@ export function gable(x: number, o: { seed: number; count: number }): Drawn {
         <rect x={x + w / 2 - 88} y={by - 50} width={176} height={40} rx={2} fill="url(#rv-wood)" stroke={INK} strokeWidth={3} />
         <circle cx={x + w / 2 - 78} cy={by - 30} r={2.5} fill={INK} />
         <circle cx={x + w / 2 + 78} cy={by - 30} r={2.5} fill={INK} />
-        <text x={x + w / 2} y={by - 20} textAnchor="middle" style={HAND} fontSize={33} fontWeight={700} fill="#fbf6ec">
-          notices.
+        <text x={x + w / 2} y={by - 20} textAnchor="middle" style={HAND} fontSize={fit(o.name, 150, 33).fontSize} fontWeight={700} fill="#fbf6ec">
+          {o.name}
         </text>
         <rect x={bx - 10} y={by - 10} width={bw + 20} height={bh + 20} rx={3} fill="url(#rv-wood)" stroke={INK} strokeWidth={3} />
         <rect x={bx} y={by} width={bw} height={bh} fill="#c9a06e" stroke={INK} strokeWidth={2} />

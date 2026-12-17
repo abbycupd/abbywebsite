@@ -90,7 +90,7 @@ The Town Hall's "records" desk saves everything as one file, and can put back an
 | Houses | Decorating, wardrobe, calendar, kitchen, fridge, recipes |
 | Surf Shack | Beaches, swims, walks, a passport |
 | Library, Travel Agency, Post Office, Radio, Cinema | Books and passages; trips and wishes; letters; songs; films and series |
-| Town Hall | Buildings, signs and words, dates, links, pictures, copies of everything |
+| Town Hall | Buildings, shop names and descriptions, signs and words, dates, links, pictures, copies of everything |
 
 The rules of every game are plain functions in `_lib/games/`, tested by `node --test scripts/realville-tests/games.test.mjs`.
 

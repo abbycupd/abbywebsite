@@ -61,7 +61,7 @@ export function insideOf(l: Landmark): { href: string; says: string } | null {
 }
 
 export function destinations(lex: Lexicon): Record<DestId, DestInfo> {
-  return {
+  const all: Record<DestId, DestInfo> = {
     notices: { href: "/kerrie/notices", title: "notices.", blurb: "a wall of things we've said", zone: "main" },
     coffee: { href: "/kerrie/coffee", title: lex.coffeeName, blurb: "every café, order and flat white", zone: "main" },
     outings: { href: "/kerrie/outings", title: lex.outingsName, blurb: lex.outingsSub, zone: "main" },
@@ -85,6 +85,11 @@ export function destinations(lex: Lexicon): Record<DestId, DestInfo> {
     surf: { href: "/kerrie/surf", title: "the surf shack", blurb: "beaches, swims, walks and a passport", zone: "coast" },
     beach: { href: "", title: lex.beachName, blurb: "walk along the sand", zone: "coast", outdoors: "Walk right along it. Balls can be thrown here too." },
   };
+  for (const [id, own] of Object.entries(lex.places)) {
+    const d = all[id as DestId];
+    if (d) Object.assign(d, own.name && { title: own.name }, own.sub && { blurb: own.sub }, own.sub && d.outdoors && { outdoors: own.sub });
+  }
+  return all;
 }
 
 export type Lot =

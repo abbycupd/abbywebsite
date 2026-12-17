@@ -66,7 +66,7 @@ export function Post() {
 
   return (
     <Room
-      title="the post office"
+      title="the post office" place="post"
       meta={unopened.length ? `${unopened.length} for you` : undefined}
       scene={
         <svg viewBox="0 0 1100 360" preserveAspectRatio="xMidYMax slice" role="group" aria-label="The post office counter">

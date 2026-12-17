@@ -73,7 +73,7 @@ export function Arcade() {
 
   return (
     <Room
-      title="the arcade"
+      title="the arcade" place="arcade"
       meta={waiting.length ? `${waiting.length === 1 ? "one game is" : `${waiting.length} games are`} waiting for your go` : "free play, always"}
       scene={
         <>

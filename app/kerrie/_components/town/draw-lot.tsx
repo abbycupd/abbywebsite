@@ -27,6 +27,9 @@ export function drawLot({ lot, x, w, key, zone }: Placed, lex: Lexicon, info: Re
   const seed = hashString(lot.kind === "landmark" ? lot.l.id : key);
   const done = (d: Drawn & { front?: ReactNode }) => ({ ...d, seed, door: d.door ?? x + w / 2 });
 
+  /** The name given in the Town Hall, or what the signwriter put up first. */
+  const sign = (id: DestId, painted: string) => lex.places[id]?.name || painted;
+
   switch (lot.kind) {
     case "entrance":
       return done(entrance(x, lex.townName, lex.tagline, lex.population));
@@ -68,45 +71,45 @@ export function drawLot({ lot, x, w, key, zone }: Placed, lex: Lexicon, info: Re
     case "dest": {
       switch (lot.id) {
         case "notices":
-          return done(gable(x, { seed, count: f.quotes }));
+          return done(gable(x, { name: sign("notices", "notices."), seed, count: f.quotes }));
         case "coffee":
           return done(shop(x, { name: lex.coffeeName, fascia: "#33465b", contents: "cafe", seed, awning: 0, hang: HANG.cup, w: 260, board: ["flat whites &", "long chats"] }));
         case "outings":
           return done({ ...busStop(x, { label: lex.outingsName, count: f.outings }), door: x + 142 });
         case "bakeries":
-          return done(shop(x, { name: "the bakery list", fascia: "#7b5a2b", contents: "bread", seed, awning: 1, w: 250, board: ["fresh today:", `${f.toTry} to try`] }));
+          return done(shop(x, { name: sign("bakeries", "the bakery list"), fascia: "#7b5a2b", contents: "bread", seed, awning: 1, w: 250, board: ["fresh today:", `${f.toTry} to try`] }));
         case "cookies":
-          return done(shop(x, { name: "cookie club", fascia: "#8a3b2b", contents: "cookies", seed, awning: 2, hang: HANG.cookie, w: 210 }));
+          return done(shop(x, { name: sign("cookies", "cookie club"), fascia: "#8a3b2b", contents: "cookies", seed, awning: 2, hang: HANG.cookie, w: 210 }));
         case "wishlist":
           return done({ ...postbox(x), door: x + 130 });
         case "gazette":
-          return done(shop(x, { name: "newsagent", fascia: "#1f3b33", contents: "papers", seed, storeys: 3, awning: null, w: 230, board: ["GAZETTE", f.headline || "no news"] }));
+          return done(shop(x, { name: sign("gazette", "newsagent"), fascia: "#1f3b33", contents: "papers", seed, storeys: 3, awning: null, w: 230, board: ["GAZETTE", f.headline || "no news"] }));
         case "dictionary":
-          return done(shop(x, { name: "words & meanings", fascia: "#6b4a7a", contents: "books", seed, awning: 3, hang: HANG.book, w: 240 }));
+          return done(shop(x, { name: sign("dictionary", "words & meanings"), fascia: "#6b4a7a", contents: "books", seed, awning: 3, hang: HANG.book, w: 240 }));
         case "library":
-          return done(library(x, { reading: f.reading }));
+          return done(library(x, { name: sign("library", "PUBLIC LIBRARY"), reading: f.reading }));
         case "far":
           return done(farCity(x, { name: lex.farCity }));
         case "archives":
-          return done(archives(x));
+          return done(archives(x, { name: sign("archives", "THE ARCHIVES") }));
         case "radio":
           return done(radio(x, { name: info.radio.title, seed }));
         case "cinema":
           return done(cinema(x, { name: info.cinema.title, showing: f.showing, note: f.showingNote }));
         case "crumbs":
-          return done(crumbWorks(x, { baked: f.baked, trophy: f.roofCookie }));
+          return done(crumbWorks(x, { name: sign("crumbs", "The Crumb Works"), baked: f.baked, trophy: f.roofCookie }));
         case "arcade":
-          return done(shop(x, { name: "ARCADE", fascia: "#4a3466", contents: "cabinets", seed, awning: null, w: 230 }));
+          return done(shop(x, { name: sign("arcade", "ARCADE"), fascia: "#4a3466", contents: "cabinets", seed, awning: null, w: 230 }));
         case "travel":
-          return done(shop(x, { name: "the travel agency", fascia: "#2f6f78", contents: "globes", seed, awning: 0, w: 236, painted: "#e6dcc6" }));
+          return done(shop(x, { name: sign("travel", "the travel agency"), fascia: "#2f6f78", contents: "globes", seed, awning: 0, w: 236, painted: "#e6dcc6" }));
         case "post":
-          return done(postOffice(x));
+          return done(postOffice(x, { name: sign("post", "POST OFFICE") }));
         case "hall":
-          return done(townHall(x, { town: lex.townName }));
+          return done(townHall(x, { name: sign("hall", `${lex.townName} town hall`) }));
         case "park":
-          return done(park(x, { name: "the park", season: f.season }));
+          return done(park(x, { name: sign("park", "the park"), season: f.season }));
         case "surf":
-          return done(surfShack(x));
+          return done(surfShack(x, { name: sign("surf", "the surf shack") }));
         case "beach":
           return done(beach(x));
       }

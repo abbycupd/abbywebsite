@@ -10,6 +10,7 @@ import { NoteFace } from "./note-face";
 import { NoteEditor, blankDraft, type Draft } from "./note-editor";
 import { Minimap } from "./minimap";
 import { BoardIcon, DiceIcon, DownIcon, FitIcon, ListIcon, MinusIcon, PencilIcon, PlusIcon, SearchIcon, StarIcon, TrashIcon, UpIcon } from "../icons";
+import { useLexicon } from "../../_lib/lexicon";
 import { useCollection, useData } from "../../_lib/store";
 import { noPan, touchPans, usePanZoom, type View } from "../../_lib/use-pan-zoom";
 import { PEOPLE, PERSON_IDS, type Person, type Quote } from "../../_lib/types";
@@ -104,6 +105,7 @@ const BoardNote = memo(function BoardNote({
 /* ───────────────────────── the board ───────────────────────── */
 
 export function NoticeBoard() {
+  const lex = useLexicon();
   const { items: quotes, save, remove } = useCollection("quotes");
   const { items: places } = useCollection("places");
   const { me } = useData();
@@ -396,7 +398,7 @@ export function NoticeBoard() {
 
   return (
     <main id="main" className={b.page}>
-      <SectionHeader title="notices." meta={plural(quotes.length, "note")} />
+      <SectionHeader title="notices." place="notices" meta={plural(quotes.length, "note")} />
 
       <div className={b.toolbar} role="toolbar" aria-label="Notice board tools">
         <div className={b.search}>
@@ -492,7 +494,7 @@ export function NoticeBoard() {
           >
             <div ref={pz.worldRef} className={b.world} data-lod={lod} style={{ width: world.w, height: world.h }}>
               <span className={b.boardLabel} style={{ left: 40, top: 20 }} aria-hidden="true">
-                notices.
+                {lex.places.notices?.name ?? "notices."}
               </span>
               {rendered.map((q) => {
                 const dragging = drag?.id === q.id;

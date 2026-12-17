@@ -24,7 +24,7 @@ export function CrumbWorks() {
   const { me, status } = useData();
   return (
     <div className={cx(lb.page, c.page)}>
-      <SectionHeader title="The crumb works" meta="a game, not a rating" />
+      <SectionHeader title="The crumb works" place="crumbs" meta="a game, not a rating" />
       <main id="main" className={cx(lb.wrap, c.wrap)}>
         {status === "ready" ? <Game key={me} me={me} /> : <p className={lb.empty}>Warming the oven…</p>}
       </main>

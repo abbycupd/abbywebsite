@@ -95,7 +95,7 @@ export function Travel() {
 
   return (
     <Room
-      title="the travel agency"
+      title="the travel agency" place="travel"
       meta={next[0]?.from ? (days(next[0].from) > 0 ? `${days(next[0].from)} days to ${next[0].place}` : `off to ${next[0].place}`) : undefined}
       scene={
         <svg viewBox="0 0 1100 360" preserveAspectRatio="xMidYMax slice" role="group" aria-label="A travel agent's desk with a globe, a suitcase and posters">

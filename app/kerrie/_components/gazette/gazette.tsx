@@ -51,7 +51,7 @@ export function Gazette() {
 
   return (
     <div className={g.page}>
-      <SectionHeader title="the gazette" meta={edition === "latest" ? "today's edition" : monthLabel(`${edition}-01`)} />
+      <SectionHeader title="the gazette" place="gazette" meta={edition === "latest" ? "today's edition" : monthLabel(`${edition}-01`)} />
       <main id="main" className={g.wrap}>
         <article className={g.paper}>
           <header className={g.masthead}>

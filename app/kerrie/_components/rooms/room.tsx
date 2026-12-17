@@ -4,6 +4,7 @@ import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import lb from "../logbook/logbook.module.css";
 import r from "./rooms.module.css";
 import { SectionHeader } from "../section-header";
+import type { DestId } from "../../_lib/town/plan";
 import { currentQuery } from "../../_lib/url";
 import { cx } from "../../_lib/util";
 
@@ -12,10 +13,10 @@ export const line = { stroke: INK, strokeWidth: 2.6, strokeLinejoin: "round" as 
 export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 /** A room: the plank, a drawing, optional tabs, and whatever's inside. */
-export function Room({ title, meta, scene, tabs, children, className }: { title: string; meta?: ReactNode; scene?: ReactNode; tabs?: ReactNode; children: ReactNode; className?: string }) {
+export function Room({ title, place, meta, scene, tabs, children, className }: { title: string; place?: DestId; meta?: ReactNode; scene?: ReactNode; tabs?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <div className={cx(lb.page, className)}>
-      <SectionHeader title={title} meta={meta} />
+      <SectionHeader title={title} place={place} meta={meta} />
       {scene && <div className={r.scene}>{scene}</div>}
       {tabs}
       <main id="main" className={lb.wrap}>

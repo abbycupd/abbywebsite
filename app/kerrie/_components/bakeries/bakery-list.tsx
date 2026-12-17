@@ -124,7 +124,7 @@ export function BakeryList() {
 
   return (
     <div className={cx(lb.page, b.page)}>
-      <SectionHeader title="the bakery list" meta={`${been.length} been · ${want.length} to go`} />
+      <SectionHeader title="the bakery list" place="bakeries" meta={`${been.length} been · ${want.length} to go`} />
       <div className={lb.toolbar}>
         <label className={k.chip} style={{ cursor: "pointer" }}>
           <input type="checkbox" checked={onlyFavs} onChange={(e) => setOnlyFavs(e.target.checked)} /> favourites only

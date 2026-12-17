@@ -420,7 +420,7 @@ export function OurMap() {
 
   return (
     <main id="main" className={m.page}>
-      <SectionHeader title="our map." meta={plural(places.length, "place")} />
+      <SectionHeader title="our map." place="map" meta={plural(places.length, "place")} />
 
       <div className={m.toolbar}>
         <span className={m.toolbarNote}>{places.length > 1 ? "follow the path, oldest to newest" : "every path starts somewhere"}</span>

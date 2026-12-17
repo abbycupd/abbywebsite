@@ -150,7 +150,7 @@ export function CookieClub() {
 
   return (
     <div className={cx(lb.page, ck.page)}>
-      <SectionHeader title="the cookie club" meta={plural(items.length, "cookie")} />
+      <SectionHeader title="the cookie club" place="cookies" meta={plural(items.length, "cookie")} />
       <div className={lb.toolbar}>
         <span className={ck.motto}>members only · crumbs welcome</span>
         <span className={k.spacer} />

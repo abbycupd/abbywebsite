@@ -263,7 +263,7 @@ export function cinema(x: number, o: { name: string; showing: string; note: stri
 }
 
 /** The bakery that got out of hand. Sawtooth roof, one enormous oven, a belt. */
-export function crumbWorks(x: number, o: { baked: string; trophy: boolean }): Drawn {
+export function crumbWorks(x: number, o: { name: string; baked: string; trophy: boolean }): Drawn {
   const L = x + 16;
   const w = 350;
   const T = BASE - 196;
@@ -305,8 +305,8 @@ export function crumbWorks(x: number, o: { baked: string; trophy: boolean }): Dr
         )}
         <Wall x={L} y={T} w={w} h={BASE - T} fill="#b8694d" />
         <rect x={L + 10} y={T + 14} width={w - 20} height={54} fill="#f3e6c8" stroke={INK} strokeWidth={2.6} />
-        <text x={L + w / 2} y={T + 47} textAnchor="middle" style={DISPLAY} fontSize={31} fontWeight={700} letterSpacing="0.02em" fill="#8a3b2b">
-          The Crumb Works
+        <text x={L + w / 2} y={T + 47} textAnchor="middle" style={DISPLAY} fontSize={fit(o.name, 264, 31, 0.56).fontSize} fontWeight={700} letterSpacing="0.02em" fill="#8a3b2b">
+          {o.name}
         </text>
         <text x={L + w / 2} y={T + 63} textAnchor="middle" style={HAND} fontSize={15} fill={INK}>
           {o.baked}
@@ -340,7 +340,7 @@ export function crumbWorks(x: number, o: { baked: string; trophy: boolean }): Dr
   };
 }
 
-export function postOffice(x: number): Drawn {
+export function postOffice(x: number, o: { name: string }): Drawn {
   const L = x + 14;
   const w = 256;
   const T = BASE - 220;
@@ -370,8 +370,8 @@ export function postOffice(x: number): Drawn {
         <path d={`M${c - 20} ${BASE}v-78a20 16 0 0 1 40 0v78z`} fill="#b03a2b" stroke={INK} strokeWidth={2.4} />
         <path d={`M${c} ${BASE - 92}v92`} stroke={INK} strokeWidth={1.8} />
         <rect x={L + 10} y={T + 96} width={w - 20} height={30} fill="#b03a2b" stroke={INK} strokeWidth={2.4} />
-        <text x={c} y={T + 118} textAnchor="middle" style={DISPLAY} fontSize={20} fontWeight={600} letterSpacing="0.14em" fill="#f6e3b4">
-          POST OFFICE
+        <text x={c} y={T + 118} textAnchor="middle" style={DISPLAY} fontSize={fit(o.name, 168, 20, 0.85).fontSize} fontWeight={600} letterSpacing="0.14em" fill="#f6e3b4">
+          {o.name.toUpperCase()}
         </text>
         {/* a stamp */}
         <path d={`M${c - 17} ${T + 34}h34v44h-34z`} fill="#fbf6ec" stroke={INK} strokeWidth={2} strokeDasharray="4 2.5" />
@@ -389,7 +389,7 @@ export function postOffice(x: number): Drawn {
   };
 }
 
-export function townHall(x: number, o: { town: string }): Drawn {
+export function townHall(x: number, o: { name: string }): Drawn {
   const L = x + 24;
   const w = 400;
   const T = BASE - 210;
@@ -440,8 +440,8 @@ export function townHall(x: number, o: { town: string }): Drawn {
         <circle cx={c} cy={T + 8} r={10} fill="#fbf6ec" stroke={INK} strokeWidth={2} />
         <path d={`M${c} ${T + 8}v-6M${c} ${T + 8}l5 2`} stroke={INK} strokeWidth={1.6} strokeLinecap="round" />
         <rect x={c - 84} y={T + 26} width={168} height={26} fill="#ddcfb2" stroke={INK} strokeWidth={2.4} />
-        <text x={c} y={T + 45} textAnchor="middle" style={DISPLAY} fontSize={fit(`${o.town} TOWN HALL`, 148, 15, 0.8).fontSize} letterSpacing="0.06em" fontWeight={600} fill={INK}>
-          {`${o.town} town hall`.toUpperCase()}
+        <text x={c} y={T + 45} textAnchor="middle" style={DISPLAY} fontSize={fit(o.name, 140, 15, 0.9).fontSize} letterSpacing="0.06em" fontWeight={600} fill={INK}>
+          {o.name.toUpperCase()}
         </text>
         <path d={`M${c - 24} ${BASE - 20}v-92a24 20 0 0 1 48 0v92z`} fill="#3a2a20" stroke={INK} strokeWidth={2.4} />
         <path d={`M${c} ${BASE - 130}v110`} stroke={INK} strokeWidth={1.6} />
@@ -533,7 +533,7 @@ export function park(x: number, o: { name: string; season: "spring" | "summer" |
         ))}
         <path d={`M${gate - 56} ${BASE - 108}q56-50 112 0`} stroke="#2e3b36" strokeWidth={5} fill="none" />
         <rect x={gate - 48} y={BASE - 150} width={96} height={30} rx={3} fill="#2f5a4e" stroke={INK} strokeWidth={2.4} />
-        <text x={gate} y={BASE - 128} textAnchor="middle" style={HAND} fontSize={25} fontWeight={700} fill="#f3e6c8">
+        <text x={gate} y={BASE - 128} textAnchor="middle" style={HAND} fontSize={fit(o.name, 86, 25).fontSize} fontWeight={700} fill="#f3e6c8">
           {o.name}
         </text>
       </g>
@@ -541,7 +541,7 @@ export function park(x: number, o: { name: string; season: "spring" | "summer" |
   };
 }
 
-export function surfShack(x: number): Drawn {
+export function surfShack(x: number, o: { name: string }): Drawn {
   const L = x + 60;
   const w = 220;
   const T = BASE - 150;
@@ -567,8 +567,8 @@ export function surfShack(x: number): Drawn {
         <circle cx={L + 177} cy={T + 62} r={9} className={s.glass} stroke={INK} strokeWidth={2} />
         <g transform={`rotate(-3 ${L + w / 2} ${T - 30})`}>
           <path d={`M${L + 20} ${T - 46}h176l12 15-12 15h-176l10-15z`} fill="#fbf6ec" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
-          <text x={L + w / 2 + 4} y={T - 24} textAnchor="middle" style={HAND} fontSize={26} fontWeight={700} fill="#33465b">
-            the surf shack
+          <text x={L + w / 2 + 4} y={T - 24} textAnchor="middle" style={HAND} fontSize={fit(o.name, 170, 26).fontSize} fontWeight={700} fill="#33465b">
+            {o.name}
           </text>
         </g>
         {/* boards */}
@@ -644,7 +644,7 @@ export function NameBoard({ x, text }: { x: number; text: string }) {
 }
 
 /** A little public library: arched windows, a reading lamp, and whatever's on the go. */
-export function library(x: number, o: { reading: string }): Drawn {
+export function library(x: number, o: { name: string; reading: string }): Drawn {
   const L = x + 20;
   const w = 340;
   const T = BASE - 224;
@@ -664,8 +664,8 @@ export function library(x: number, o: { reading: string }): Drawn {
         <rect x={L} y={T} width={w} height={BASE - T} fill="#b8694d" stroke={INK} strokeWidth={3} />
         <rect x={L} y={T} width={w} height={BASE - T} fill="url(#rv-brick)" />
         <rect x={L - 6} y={T} width={w + 12} height={34} fill={STONE} stroke={INK} strokeWidth={2.4} />
-        <text x={c} y={T + 24} textAnchor="middle" style={DISPLAY} fontSize={19} letterSpacing="0.22em" fontWeight={600} fill={INK}>
-          PUBLIC LIBRARY
+        <text x={c} y={T + 24} textAnchor="middle" style={DISPLAY} fontSize={fit(o.name, 260, 19, 0.95).fontSize} letterSpacing="0.22em" fontWeight={600} fill={INK}>
+          {o.name.toUpperCase()}
         </text>
         {wins.map((r, i) => (
           <g key={i}>

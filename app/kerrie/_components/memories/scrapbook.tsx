@@ -232,7 +232,7 @@ export function Scrapbook() {
 
   return (
     <main id="main" className={sb.page}>
-      <SectionHeader title="the archives" meta={plural(memories.length, "memory", "memories")} />
+      <SectionHeader title="the archives" place="archives" meta={plural(memories.length, "memory", "memories")} />
       <div className={sb.desk}>
         <article className={sb.book}>
           <div className={sb.intro}>

@@ -101,7 +101,7 @@ export function Surf() {
 
   return (
     <Room
-      title="the surf shack"
+      title="the surf shack" place="surf"
       meta={lex.beachName}
       scene={
         <svg viewBox="0 0 1100 420" preserveAspectRatio="xMidYMax slice" role="group" aria-label={`The surf shack at ${lex.beachName}, with the tide coming in`}>
@@ -154,8 +154,8 @@ export function Surf() {
             <path d="M276 372v-112h44v112z" fill="#33465b" />
             <circle cx={312} cy={318} r={3} fill="#d8a748" />
             <path d="M150 150h128v34H150z" fill="#f6eddc" />
-            <text x={214} y={175} textAnchor="middle" stroke="none" fill="#3b2b22" style={{ fontFamily: "var(--k-font-hand), cursive", fontSize: 28, fontWeight: 700 }}>
-              surf shack
+            <text x={214} y={175} textAnchor="middle" stroke="none" fill="#3b2b22" style={{ fontFamily: "var(--k-font-hand), cursive", fontSize: Math.min(28, 250 / (lex.places.surf?.name ?? "surf shack").length), fontWeight: 700 }}>
+              {lex.places.surf?.name ?? "surf shack"}
             </text>
           </g>
           <Spot label="Take a board: log a trip to a beach" onPress={() => dips.edit({ kind: "visit" })}>

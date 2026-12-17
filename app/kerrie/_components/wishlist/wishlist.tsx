@@ -184,7 +184,7 @@ export function Wishlist() {
 
   return (
     <main id="main" className={w.page}>
-      <SectionHeader title="wishlist." meta={`${open} to go · ${doneCount} done`} />
+      <SectionHeader title="wishlist." place="wishlist" meta={`${open} to go · ${doneCount} done`} />
       <div className={w.inner}>
         <div className={w.intro}>
           <p className={w.lede}>letters to someday: places to go, things to do.</p>

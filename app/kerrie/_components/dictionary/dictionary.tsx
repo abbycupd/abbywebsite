@@ -68,7 +68,7 @@ export function Dictionary() {
 
   return (
     <div className={cx(lb.page, d.page)}>
-      <SectionHeader title="the dictionary" meta={plural(items.length, "word")} />
+      <SectionHeader title="the dictionary" place="dictionary" meta={plural(items.length, "word")} />
       <div className={lb.toolbar}>
         <label className={d.search}>
           <SearchIcon size={18} />
@@ -85,7 +85,7 @@ export function Dictionary() {
           <header className={d.running}>
             <span>{first ?? "—"}</span>
             <span className={d.runTitle}>
-              The {lex.townName} Dictionary <i>of things only we say</i>
+              {lex.places.dictionary?.name ?? `The ${lex.townName} Dictionary`} <i>of things only we say</i>
             </span>
             <span>{last ?? "—"}</span>
           </header>

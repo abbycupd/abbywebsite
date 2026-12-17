@@ -190,7 +190,7 @@ export function Radio() {
 
   return (
     <div className={cx(lb.page, r.page)}>
-      <SectionHeader title={`${lex.townName} radio`} meta={streak > 1 ? `${streak} days on air` : plural(items.length, "banger")} />
+      <SectionHeader title={`${lex.townName} radio`} place="radio" meta={streak > 1 ? `${streak} days on air` : plural(items.length, "banger")} />
       <main id="main" className={lb.wrap}>
         <h2 className={r.today}>
           banger of the day <small>{formatDay(today)}</small>

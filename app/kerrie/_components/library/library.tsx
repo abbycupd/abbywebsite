@@ -69,7 +69,7 @@ export function Library() {
   const star = (b: Book) => void books.save({ ...b, [fav(me)]: !b[fav(me)] });
 
   return (
-    <Room title="the library" meta={`${books.items.filter((b) => b.status === "read").length} read, no fines`}>
+    <Room title="the library" place="library" meta={`${books.items.filter((b) => b.status === "read").length} read, no fines`}>
       <div className={s.desk}>
         <div className={k.segmented} role="group" aria-label="Whose books">
           {([["all", "all of it"], ["abby", PEOPLE.abby.name], ["kerrie", PEOPLE.kerrie.name]] as const).map(([id, t]) => (
