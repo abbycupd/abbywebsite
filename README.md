@@ -54,6 +54,7 @@ Everything editorial lives in `/data`:
 | `data/notes.ts` | **Historical only.** Notes now live in Supabase and are written from `/admin` — see "Notes CMS" below. This file is kept as a readable backup of the original content; editing it does nothing. |
 | `data/contact.ts` | Email, CV link, GitHub/LinkedIn/Cupd/StudyNI links |
 | `data/site.ts` | Site URL, `<title>` template |
+| `data/tools.ts` | The `/tools/` directory: one entry per tool, with status, stack and links — see "Tools" below |
 
 ## 3. Assets you still need to provide
 
@@ -285,6 +286,36 @@ exactly how it's resolved:
 5. **Publish** when ready. It appears on `/notes` within moments, no deploy needed.
 6. From the dashboard you can also **unpublish** (returns it to Drafts without deleting it) or
    **delete** (asks for confirmation first, and can't be undone).
+
+## Tools — free, open-source software
+
+`/tools/` lists the tools in `data/tools.ts`, in order. Each tool there also gets an anchor
+(`/tools/#<slug>`), a sitemap entry if it's hosted here, and a place in the ⌘K palette's Tools item.
+
+**Add a tool:** add an object to `tools` in `data/tools.ts`.
+
+- `status: "available"` shows the `launch` link as the main button.
+- `status: "in-development"` shows `note` instead, and no download. Leave `launch` out until
+  there's something tested to publish.
+
+**Tools hosted on this site** live in `public/tools/<slug>/` and are served as plain static files,
+outside the Next app (no site scripts are added to them). Each one's own GitHub repo stays the
+canonical source — don't edit the copy here.
+
+**QR Studio** (`/tools/qr-studio/`) is copied from https://github.com/abbycupd/qr-studio:
+
+```bash
+npm run sync:qr-studio            # latest main
+npm run sync:qr-studio -- <commit>  # a specific commit
+```
+
+Commit the result. `public/tools/qr-studio/VERSION.txt` records which commit is live. The script
+copies the runtime files, licence and third-party notices unchanged, and makes three small,
+listed patches to `index.html` (site icon, "tools" logo link, GitHub/licence footer links). It
+stops if upstream changes so a patch no longer applies.
+
+`scripts/tools-postbuild.mjs` adds `out/tools/index.html` after each build, so `/tools/` works as
+well as `/tools`.
 
 ## 6. Project structure
 

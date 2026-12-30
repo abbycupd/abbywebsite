@@ -12,7 +12,7 @@ export function SiteFooter() {
         <p className="label">
           © {year} Abby Brennan ·{" "}
           <a
-            href="https://github.com/"
+            href="https://github.com/abbycupd"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-ink"
