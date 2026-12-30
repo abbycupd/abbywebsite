@@ -5,11 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "postbuild": "node scripts/kerrie-postbuild.mjs",
+    "postbuild": "node scripts/kerrie-postbuild.mjs && node scripts/tools-postbuild.mjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
-    "migrate:notes": "tsx scripts/migrate-notes.ts"
+    "migrate:notes": "tsx scripts/migrate-notes.ts",
+    "sync:qr-studio": "node scripts/sync-qr-studio.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",

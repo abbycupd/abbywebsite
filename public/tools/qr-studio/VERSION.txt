@@ -1,0 +1,5 @@
+QR Studio, copied from https://github.com/abbycupd/qr-studio
+commit 3752cf73d5da1f217db074c8f5ed1ee0328a657d
+
+Runtime files, LICENSE (as LICENSE.txt) and THIRD-PARTY.txt are unchanged.
+index.html has site-only patches: see scripts/sync-qr-studio.mjs in the website repo.

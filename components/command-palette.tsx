@@ -12,8 +12,10 @@ import {
   Linkedin,
   Briefcase,
   NotebookPen,
+  QrCode,
   Search,
   Smartphone,
+  Wrench,
 } from "lucide-react";
 import { contact } from "@/data/contact";
 import { cupd } from "@/data/cupd";
@@ -72,6 +74,22 @@ export function CommandPalette() {
     { label: "About Abby", icon: <User size={16} />, action: () => go("#about") },
     { label: "Experience", icon: <Briefcase size={16} />, action: () => go("#experience") },
     { label: "Notes", icon: <NotebookPen size={16} />, action: () => router.push("/notes") },
+    {
+      label: "Tools",
+      hint: "free & open source",
+      icon: <Wrench size={16} />,
+      action: () => router.push("/tools"),
+    },
+    {
+      // A static page outside the Next app, so a full page load.
+      label: "QR Studio",
+      hint: "free QR codes, forever.",
+      icon: <QrCode size={16} />,
+      action: () => {
+        setOpen(false);
+        window.location.href = "/tools/qr-studio/";
+      },
+    },
     { label: "Contact", icon: <Mail size={16} />, action: () => go("#contact") },
     ...contact.links
       .filter((l) => l.label === "GitHub" || l.label === "LinkedIn")

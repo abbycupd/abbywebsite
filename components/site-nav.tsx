@@ -14,6 +14,9 @@ export function SiteNav() {
         <a href="/notes" className="label hidden hover:text-ink sm:inline">
           notes
         </a>
+        <a href="/tools/" className="label hidden hover:text-ink sm:inline">
+          tools
+        </a>
         <a href="/#contact" className="label hidden hover:text-ink sm:inline">
           contact
         </a>
