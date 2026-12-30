@@ -110,7 +110,7 @@ export function CommandPalette() {
       >
         <Search size={13} className="text-graphite" />
         <span>search</span>
-        <kbd className="ml-1 rounded border border-mist bg-cream px-1.5 py-0.5 text-[11px]">
+        <kbd className="ml-1 hidden rounded border min-[360px]:inline border-mist bg-cream px-1.5 py-0.5 text-[11px]">
           ⌘K
         </kbd>
       </button>
